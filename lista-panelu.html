@@ -2661,6 +2661,13 @@ button.p5-gap-row:hover { border-color: var(--line-strong); }
 .p5-slope-row b { font: 600 12.5px var(--mono); text-align: right; }
 .p5-slope-other { white-space: nowrap; font: 12px var(--mono); color: var(--ink-faint); text-align: right; }
 .p5-slope-bridge span:nth-child(2) { font-weight: 700; }
+.p5-ego-spoke.p5-t-weak { stroke: var(--ink-faint); stroke-width: 1.5; }
+.p5-ego-spoke.p5-t-firm { stroke: var(--accent); stroke-width: 4; }
+.p5-ego-spoke.p5-t-rec { stroke: var(--warn); stroke-width: 5; }
+.p5-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.p5-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.p5-legend .p5-key.p5-t-weak { background: var(--ink-faint); }
+.p5-ego-spoke { pointer-events: none; }
 
 </style>
 </head>
@@ -27955,6 +27962,35 @@ const GENERATED5 = {
      "p247"
     ],
     "ties": [],
+    "types": [
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc"
+    ],
+    "constraint": 0.1667
+   },
+   {
+    "id": "p193",
+    "contacts": [
+     "p065",
+     "p132",
+     "p153",
+     "p208",
+     "p230",
+     "p243"
+    ],
+    "ties": [],
+    "types": [
+     "wspolna_firma",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "rekomendacja",
+     "wspolna_firma"
+    ],
     "constraint": 0.1667
    },
    {
@@ -28029,9 +28065,21 @@ const GENERATED5 = {
       "p156"
      ]
     ],
+    "types": [
+     "wspolna_firma",
+     "rekomendacja",
+     "wspolna_firma",
+     "wspolna_firma",
+     "wspolna_firma",
+     "wspolna_firma"
+    ],
     "constraint": 0.5602
    }
   ],
+  "strongBridges": {
+   "strong": 549,
+   "strongBridges": 182
+  },
   "gap": {
    "staff": 6,
    "ola": [

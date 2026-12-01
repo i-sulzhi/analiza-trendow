@@ -2661,6 +2661,13 @@ button.p5-gap-row:hover { border-color: var(--line-strong); }
 .p5-slope-row b { font: 600 12.5px var(--mono); text-align: right; }
 .p5-slope-other { white-space: nowrap; font: 12px var(--mono); color: var(--ink-faint); text-align: right; }
 .p5-slope-bridge span:nth-child(2) { font-weight: 700; }
+.p5-ego-spoke.p5-t-weak { stroke: var(--ink-faint); stroke-width: 1.5; }
+.p5-ego-spoke.p5-t-firm { stroke: var(--accent); stroke-width: 4; }
+.p5-ego-spoke.p5-t-rec { stroke: var(--warn); stroke-width: 5; }
+.p5-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.p5-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.p5-legend .p5-key.p5-t-weak { background: var(--ink-faint); }
+.p5-ego-spoke { pointer-events: none; }
 
 </style>
 </head>
@@ -22398,6 +22405,35 @@ const GENERATED5 = {
      "p247"
     ],
     "ties": [],
+    "types": [
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc"
+    ],
+    "constraint": 0.1667
+   },
+   {
+    "id": "p193",
+    "contacts": [
+     "p065",
+     "p132",
+     "p153",
+     "p208",
+     "p230",
+     "p243"
+    ],
+    "ties": [],
+    "types": [
+     "wspolna_firma",
+     "znajomosc",
+     "znajomosc",
+     "znajomosc",
+     "rekomendacja",
+     "wspolna_firma"
+    ],
     "constraint": 0.1667
    },
    {
@@ -22472,9 +22508,21 @@ const GENERATED5 = {
       "p156"
      ]
     ],
+    "types": [
+     "wspolna_firma",
+     "rekomendacja",
+     "wspolna_firma",
+     "wspolna_firma",
+     "wspolna_firma",
+     "wspolna_firma"
+    ],
     "constraint": 0.5602
    }
   ],
+  "strongBridges": {
+   "strong": 549,
+   "strongBridges": 182
+  },
   "gap": {
    "staff": 6,
    "ola": [
@@ -25044,9 +25092,13 @@ function constraintOf(contacts, ties) {
   return contacts.reduce((sum, j) => sum + (p('ego', j) + contacts.filter((q) => q !== j).reduce((a, q) => a + p('ego', q) * p(q, j), 0)) ** 2, 0);
 }
 
+const TCLS = { znajomosc: 'p5-t-weak', wspolna_firma: 'p5-t-firm', rekomendacja: 'p5-t-rec' };
+const TNAME = { znajomosc: 'znajomość', wspolna_firma: 'wspólna firma', rekomendacja: 'rekomendacja' };
+
 /**
- * 5.4 after Lab 3, Burt's structural holes: two people with the same number of contacts, one
- * whose contacts do not know each other, one whose contacts all do. A click on a pair of contacts
+ * 5.4 after Lab 3, Burt's structural holes: three people with the same number of contacts. Two
+ * open networks with the same constraint, one of loose acquaintances, one with strong bridges
+ * (Burt and Opper 2024: ties strong by their history, across a hole); one closed network. A click on a pair of contacts
  * adds or removes their tie and the constraint follows.
  */
 function holesFigure({ num = 'Rysunek' } = {}) {
@@ -25067,11 +25119,11 @@ function holesFigure({ num = 'Rysunek' } = {}) {
     const ties = pairs.filter(([i, j]) => state.ties.has(key(e.contacts[i], e.contacts[j]))).map(([i, j]) => [e.contacts[i], e.contacts[j]]);
     const c = constraintOf(e.contacts, ties);
     const pic = svg('svg', { viewBox: '0 0 300 300', class: 'p5-ego', role: 'img', 'aria-label': `${P[e.id]} i ${n} kontaktów, ${ties.length} relacji między nimi.` },
-      e.contacts.map((_, k) => svg('line', { x1: C, y1: C, x2: at(k)[0], y2: at(k)[1], class: 'p5-ego-spoke' })),
       pairs.map(([i, j]) => {
         const on = state.ties.has(key(e.contacts[i], e.contacts[j]));
         return svg('line', { x1: at(i)[0], y1: at(i)[1], x2: at(j)[0], y2: at(j)[1], class: on ? 'p5-ego-tie p5-ego-on' : 'p5-ego-tie', 'data-pair': key(e.contacts[i], e.contacts[j]), tabindex: 0, role: 'button', 'aria-label': `${P[e.contacts[i]]} i ${P[e.contacts[j]]}: ${on ? 'znają się' : 'nie znają się'}` });
       }),
+      e.contacts.map((_, k) => svg('line', { x1: C, y1: C, x2: at(k)[0], y2: at(k)[1], class: `p5-ego-spoke ${TCLS[e.types[k]]}` })),
       e.contacts.map((id, k) => svg('g', {},
         svg('circle', { cx: at(k)[0], cy: at(k)[1], r: 7, class: 'p5-node' }),
         svg('text', { x: at(k)[0], y: at(k)[1] + (at(k)[1] > C ? 20 : -12), 'text-anchor': 'middle', class: 'p5-ring-label' }, P[id]))),
@@ -25080,6 +25132,8 @@ function holesFigure({ num = 'Rysunek' } = {}) {
     const flip = (ev) => { const k = ev.target.getAttribute?.('data-pair') || ev.target.dataset?.pair; if (!k) return; if (state.ties.has(k)) state.ties.delete(k); else state.ties.add(k); draw(); };
     pic.addEventListener('click', flip);
     pic.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(ev); } });
+    const linked = new Set(ties.flat());
+    const strongBridges = e.contacts.filter((x, k) => e.types[k] !== 'znajomosc' && !linked.has(x)).length;
     const changed = ties.length !== e.ties.length || ties.some(([a, b]) => !e.ties.some(([x, y]) => key(x, y) === key(a, b)));
     mount(host,
       toggles(E.map((x, k) => [String(k), P[x.id]]), String(state.who), (k) => { state.who = Number(k); reset(); draw(); }),
@@ -25087,14 +25141,17 @@ function holesFigure({ num = 'Rysunek' } = {}) {
         el('div.p5-ego-side',
           el('div.p5-big', el('b', dec(c)), el('span', 'ograniczenie')),
           el('p', `${ties.length} z ${pairs.length} par kontaktów zna się nawzajem.`),
+          el('p', { html: rich(`Silne mosty: **${strongBridges}**. To relacje z historią, czyli wspólna firma albo rekomendacja, do kontaktu, który nie zna pozostałych.`) }),
           el('p', !ties.length ? 'Kontakty nie znają się bez tej osoby. Do niej trafiają różne wiadomości.' : ties.length === pairs.length ? 'Kontakty i tak się znają. Do tej osoby trafia to samo, co do nich.' : 'Część kontaktów zna się bez tej osoby. Im więcej takich par, tym wyższe ograniczenie.'),
           changed ? el('button.fg-toggle', { type: 'button', onClick: () => { reset(); draw(); } }, 'Przywróć dane') : null)),
+      el('p.p5-legend', ['znajomosc', 'wspolna_firma', 'rekomendacja'].map((t) => el('span', el('i', { class: `p5-key ${TCLS[t]}` }), TNAME[t]))),
       el('p.p5-hint', 'Kliknij linię między dwoma kontaktami, żeby je poznać ze sobą albo rozdzielić.'));
   };
   draw();
-  const [a, b] = E;
-  return frame(num, 'Dziury strukturalne', host,
-    caption(`${P[a.id]} i ${P[b.id]} mają po ${a.contacts.length} kontaktów. Kontakty pierwszej osoby nie znają się nawzajem, ograniczenie ${dec(a.constraint)}. Kontakty drugiej znają się wszystkie, ograniczenie ${dec(b.constraint)}. Niższe ograniczenie to więcej dziur, które ta osoba łączy.`));
+  const [a, m, b] = E;
+  const strong = (g) => g.types.filter((t) => t !== 'znajomosc').length;
+  return frame(num, 'Dziury strukturalne i silne mosty', host,
+    caption(`Trzy osoby, każda ma ${a.contacts.length} kontaktów. Kontakty osób ${P[a.id]} i ${P[m.id]} nie znają się nawzajem, ograniczenie ${dec(a.constraint)} u obu. Ale ${P[a.id]} ma same luźne znajomości, a ${P[m.id]} ${strong(m)} ${fewMany(strong(m), 'silny most', 'silne mosty', 'silnych mostów')}. Kontakty osoby ${P[b.id]} znają się wszystkie, ograniczenie ${dec(b.constraint)}. Ograniczenie nie widzi siły relacji, silne mosty trzeba policzyć osobno.`));
 }
 
 /**
@@ -26649,9 +26706,11 @@ const sections = [
     ] },
     { exercise: 'pf3', num: 'Lab 3', title: 'Kto ma najbliższe relacje?', toc: 'Lab 3. Kapitał społeczny' },
     { p: 'Liczba i siła relacji to nie wszystko. Socjolog Ronald Burt zauważył, że ważne jest też, czy Twoje kontakty znają się nawzajem. Jeśli tak, słyszą to samo co Ty. Jeśli nie, jesteś jedyną drogą między nimi i trafiają do Ciebie różne wiadomości. Lukę między ludźmi, których łączy tylko jedna osoba, Burt nazwał dziurą strukturalną.' },
+    { p: 'Dawniej uważano, że most przez dziurę musi być słaby. Bliskie relacje powstają tam, gdzie wszyscy się znają. W nowszych badaniach Burt i Sonja Opper pokazują trzecią możliwość. Relacja może być silna dzięki własnej historii, na przykład wspólnej pracy albo pomocy w trudnej chwili, a nie dzięki wspólnym znajomym. Taki silny most daje i zaufanie, i nowe wiadomości. W Chinach nazywa się go guanxi, a w Polsce mówimy o znajomościach albo plecach.' },
     { figure: 'p5dziury' },
     { terms: [
       ['dziura strukturalna', 'brak relacji między dwoma kontaktami jednej osoby. Ta osoba jest jedyną drogą między nimi'],
+      ['silny most', 'bliska relacja przez dziurę strukturalną. Jest silna dzięki historii, a nie wspólnym znajomym. Tu to wspólna firma albo rekomendacja do kogoś, kto nie zna innych kontaktów'],
       ['ograniczenie', 'miara Burta od 0 do 1. Im niższe, tym więcej dziur łączy osoba. W networkx liczy ją funkcja nx.constraint'],
     ] },
   ]),

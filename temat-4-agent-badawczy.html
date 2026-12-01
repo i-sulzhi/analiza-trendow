@@ -2632,6 +2632,36 @@ td.yt-key-v, td.yt-key-c, td.yt-key-k { border-width: 0 0 1px; border-style: sol
 .p5-src-missing span { color: var(--ink-soft); }
 .p5-src-field > span:not(.p5-src-label) { display: block; }
 
+/* ---- topic 5: theory figures (gapFigure 5.3, holesFigure 5.4, betweenFigure 5.5) */
+.p5-gap { display: flex; flex-direction: column; gap: 3px; }
+.p5-gap-row { display: grid; grid-template-columns: 13em minmax(0, 1fr) 6em; gap: 10px; align-items: center; width: 100%; padding: 3px 8px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font: 13px var(--sans); text-align: left; }
+button.p5-gap-row { cursor: pointer; }
+button.p5-gap-row:hover { border-color: var(--line-strong); }
+.p5-gap-row.p5-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.p5-gap-row b { font: 600 12.5px var(--sans); text-align: right; }
+.p5-gap-has { color: var(--ink-soft); }
+.p5-gap-has b { color: var(--ok); }
+.p5-gap-lack b { color: var(--warn); }
+.p5-gap-dots { display: flex; gap: 4px; }
+.p5-gap-dots i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.p5-gap-dots i.p5-dot-on { background: var(--accent); border-color: var(--accent); }
+.p5-ego-wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 8px; }
+.p5-ego { width: 100%; height: auto; }
+.p5-ego-spoke { stroke: var(--line-strong); stroke-width: 1.5; }
+.p5-ego-tie { stroke: var(--line); stroke-width: 6; stroke-dasharray: 2 5; stroke-linecap: round; cursor: pointer; opacity: .7; }
+.p5-ego-tie:hover { stroke: var(--accent-soft); opacity: 1; }
+.p5-ego-tie.p5-ego-on { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; opacity: 1; }
+.p5-hub-text-out { font: 600 12px var(--sans); fill: var(--ink); }
+.p5-ego-side { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.p5-ego-side p { margin: 0; }
+.p5-slope { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.p5-slope-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 4.5em 5.5em; gap: 6px; align-items: center; width: 100%; padding: 4px 8px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font: 13px var(--sans); text-align: left; cursor: pointer; }
+.p5-slope-row:hover { border-color: var(--line-strong); }
+.p5-slope-row.p5-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.p5-slope-row b { font: 600 12.5px var(--mono); text-align: right; }
+.p5-slope-other { white-space: nowrap; font: 12px var(--mono); color: var(--ink-faint); text-align: right; }
+.p5-slope-bridge span:nth-child(2) { font-weight: 700; }
+
 </style>
 </head>
 <body>

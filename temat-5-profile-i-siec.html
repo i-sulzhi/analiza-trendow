@@ -2632,6 +2632,36 @@ td.yt-key-v, td.yt-key-c, td.yt-key-k { border-width: 0 0 1px; border-style: sol
 .p5-src-missing span { color: var(--ink-soft); }
 .p5-src-field > span:not(.p5-src-label) { display: block; }
 
+/* ---- topic 5: theory figures (gapFigure 5.3, holesFigure 5.4, betweenFigure 5.5) */
+.p5-gap { display: flex; flex-direction: column; gap: 3px; }
+.p5-gap-row { display: grid; grid-template-columns: 13em minmax(0, 1fr) 6em; gap: 10px; align-items: center; width: 100%; padding: 3px 8px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font: 13px var(--sans); text-align: left; }
+button.p5-gap-row { cursor: pointer; }
+button.p5-gap-row:hover { border-color: var(--line-strong); }
+.p5-gap-row.p5-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.p5-gap-row b { font: 600 12.5px var(--sans); text-align: right; }
+.p5-gap-has { color: var(--ink-soft); }
+.p5-gap-has b { color: var(--ok); }
+.p5-gap-lack b { color: var(--warn); }
+.p5-gap-dots { display: flex; gap: 4px; }
+.p5-gap-dots i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.p5-gap-dots i.p5-dot-on { background: var(--accent); border-color: var(--accent); }
+.p5-ego-wrap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 8px; }
+.p5-ego { width: 100%; height: auto; }
+.p5-ego-spoke { stroke: var(--line-strong); stroke-width: 1.5; }
+.p5-ego-tie { stroke: var(--line); stroke-width: 6; stroke-dasharray: 2 5; stroke-linecap: round; cursor: pointer; opacity: .7; }
+.p5-ego-tie:hover { stroke: var(--accent-soft); opacity: 1; }
+.p5-ego-tie.p5-ego-on { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; opacity: 1; }
+.p5-hub-text-out { font: 600 12px var(--sans); fill: var(--ink); }
+.p5-ego-side { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.p5-ego-side p { margin: 0; }
+.p5-slope { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.p5-slope-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 4.5em 5.5em; gap: 6px; align-items: center; width: 100%; padding: 4px 8px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font: 13px var(--sans); text-align: left; cursor: pointer; }
+.p5-slope-row:hover { border-color: var(--line-strong); }
+.p5-slope-row.p5-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.p5-slope-row b { font: 600 12.5px var(--mono); text-align: right; }
+.p5-slope-other { white-space: nowrap; font: 12px var(--mono); color: var(--ink-faint); text-align: right; }
+.p5-slope-bridge span:nth-child(2) { font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -22282,7 +22312,1777 @@ const GENERATED5 = {
     79,
     5
    ]
-  ]
+  ],
+  "between": {
+   "top": [
+    [
+     "p045",
+     0.0532,
+     22,
+     8
+    ],
+    [
+     "p148",
+     0.0501,
+     37,
+     1
+    ],
+    [
+     "p166",
+     0.0343,
+     29,
+     2
+    ],
+    [
+     "p017",
+     0.0247,
+     23,
+     4
+    ],
+    [
+     "p228",
+     0.0241,
+     21,
+     10
+    ],
+    [
+     "p092",
+     0.0231,
+     24,
+     3
+    ]
+   ],
+   "byDegree": [
+    [
+     "p148",
+     37,
+     2
+    ],
+    [
+     "p166",
+     29,
+     3
+    ],
+    [
+     "p092",
+     24,
+     6
+    ],
+    [
+     "p017",
+     23,
+     4
+    ],
+    [
+     "p074",
+     23,
+     9
+    ],
+    [
+     "p153",
+     23,
+     10
+    ]
+   ],
+   "people": 251
+  },
+  "egos": [
+   {
+    "id": "p020",
+    "contacts": [
+     "p068",
+     "p072",
+     "p084",
+     "p158",
+     "p209",
+     "p247"
+    ],
+    "ties": [],
+    "constraint": 0.1667
+   },
+   {
+    "id": "p046",
+    "contacts": [
+     "p034",
+     "p045",
+     "p053",
+     "p073",
+     "p102",
+     "p156"
+    ],
+    "ties": [
+     [
+      "p034",
+      "p045"
+     ],
+     [
+      "p034",
+      "p053"
+     ],
+     [
+      "p034",
+      "p073"
+     ],
+     [
+      "p034",
+      "p102"
+     ],
+     [
+      "p034",
+      "p156"
+     ],
+     [
+      "p045",
+      "p053"
+     ],
+     [
+      "p045",
+      "p073"
+     ],
+     [
+      "p045",
+      "p102"
+     ],
+     [
+      "p045",
+      "p156"
+     ],
+     [
+      "p053",
+      "p073"
+     ],
+     [
+      "p053",
+      "p102"
+     ],
+     [
+      "p053",
+      "p156"
+     ],
+     [
+      "p073",
+      "p102"
+     ],
+     [
+      "p073",
+      "p156"
+     ],
+     [
+      "p102",
+      "p156"
+     ]
+    ],
+    "constraint": 0.5602
+   }
+  ],
+  "gap": {
+   "staff": 6,
+   "ola": [
+    "Excel",
+    "Python",
+    "SPSS",
+    "ankiety",
+    "komunikacja",
+    "statystyka"
+   ],
+   "kw": [
+    [
+     "Excel",
+     6
+    ],
+    [
+     "Docker",
+     4
+    ],
+    [
+     "Git",
+     4
+    ],
+    [
+     "SQL",
+     4
+    ],
+    [
+     "komunikacja",
+     3
+    ],
+    [
+     "NLP",
+     2
+    ],
+    [
+     "Python",
+     2
+    ],
+    [
+     "machine learning",
+     2
+    ],
+    [
+     "praca w zespole",
+     2
+    ],
+    [
+     "PowerPoint",
+     1
+    ],
+    [
+     "dziennikarstwo danych",
+     1
+    ],
+    [
+     "montaż wideo",
+     1
+    ]
+   ],
+   "lack": [
+    "Docker",
+    "Git",
+    "SQL",
+    "NLP",
+    "machine learning",
+    "praca w zespole",
+    "PowerPoint",
+    "dziennikarstwo danych",
+    "montaż wideo"
+   ],
+   "teach": {
+    "Docker": [
+     [
+      "p119",
+      1
+     ],
+     [
+      "p082",
+      2
+     ],
+     [
+      "p086",
+      2
+     ],
+     [
+      "p104",
+      2
+     ],
+     [
+      "p126",
+      2
+     ],
+     [
+      "p208",
+      2
+     ],
+     [
+      "p219",
+      2
+     ],
+     [
+      "p234",
+      2
+     ],
+     [
+      "p034",
+      3
+     ],
+     [
+      "p046",
+      3
+     ],
+     [
+      "p053",
+      3
+     ],
+     [
+      "p067",
+      3
+     ],
+     [
+      "p073",
+      3
+     ],
+     [
+      "p078",
+      3
+     ],
+     [
+      "p198",
+      3
+     ]
+    ],
+    "Git": [
+     [
+      "p119",
+      1
+     ],
+     [
+      "p035",
+      2
+     ],
+     [
+      "p072",
+      2
+     ],
+     [
+      "p082",
+      2
+     ],
+     [
+      "p088",
+      2
+     ],
+     [
+      "p096",
+      2
+     ],
+     [
+      "p034",
+      3
+     ],
+     [
+      "p046",
+      3
+     ],
+     [
+      "p067",
+      3
+     ],
+     [
+      "p073",
+      3
+     ],
+     [
+      "p098",
+      3
+     ],
+     [
+      "p156",
+      3
+     ],
+     [
+      "p182",
+      3
+     ],
+     [
+      "p198",
+      3
+     ]
+    ],
+    "SQL": [
+     [
+      "p119",
+      1
+     ],
+     [
+      "p175",
+      1
+     ],
+     [
+      "p035",
+      2
+     ],
+     [
+      "p054",
+      2
+     ],
+     [
+      "p082",
+      2
+     ],
+     [
+      "p104",
+      2
+     ],
+     [
+      "p126",
+      2
+     ],
+     [
+      "p131",
+      2
+     ],
+     [
+      "p188",
+      2
+     ],
+     [
+      "p211",
+      2
+     ],
+     [
+      "p219",
+      2
+     ],
+     [
+      "p242",
+      2
+     ],
+     [
+      "p034",
+      3
+     ],
+     [
+      "p046",
+      3
+     ],
+     [
+      "p073",
+      3
+     ],
+     [
+      "p078",
+      3
+     ],
+     [
+      "p098",
+      3
+     ],
+     [
+      "p102",
+      3
+     ],
+     [
+      "p172",
+      3
+     ],
+     [
+      "p198",
+      3
+     ]
+    ],
+    "NLP": [
+     [
+      "p111",
+      1
+     ],
+     [
+      "p119",
+      1
+     ],
+     [
+      "p072",
+      2
+     ],
+     [
+      "p082",
+      2
+     ],
+     [
+      "p086",
+      2
+     ],
+     [
+      "p096",
+      2
+     ],
+     [
+      "p104",
+      2
+     ],
+     [
+      "p126",
+      2
+     ],
+     [
+      "p131",
+      2
+     ],
+     [
+      "p234",
+      2
+     ],
+     [
+      "p046",
+      3
+     ],
+     [
+      "p078",
+      3
+     ],
+     [
+      "p098",
+      3
+     ],
+     [
+      "p156",
+      3
+     ],
+     [
+      "p182",
+      3
+     ],
+     [
+      "p198",
+      3
+     ]
+    ],
+    "machine learning": [
+     [
+      "p119",
+      1
+     ],
+     [
+      "p009",
+      2
+     ],
+     [
+      "p017",
+      2
+     ],
+     [
+      "p035",
+      2
+     ],
+     [
+      "p082",
+      2
+     ],
+     [
+      "p086",
+      2
+     ],
+     [
+      "p096",
+      2
+     ],
+     [
+      "p101",
+      2
+     ],
+     [
+      "p219",
+      2
+     ],
+     [
+      "p236",
+      2
+     ],
+     [
+      "p029",
+      3
+     ],
+     [
+      "p046",
+      3
+     ],
+     [
+      "p053",
+      3
+     ],
+     [
+      "p098",
+      3
+     ],
+     [
+      "p198",
+      3
+     ]
+    ],
+    "praca w zespole": [
+     [
+      "p023",
+      1
+     ],
+     [
+      "p083",
+      1
+     ],
+     [
+      "p111",
+      1
+     ],
+     [
+      "p112",
+      1
+     ],
+     [
+      "p115",
+      1
+     ],
+     [
+      "p143",
+      1
+     ],
+     [
+      "p157",
+      1
+     ],
+     [
+      "p163",
+      1
+     ],
+     [
+      "p175",
+      1
+     ],
+     [
+      "p203",
+      1
+     ],
+     [
+      "p222",
+      1
+     ],
+     [
+      "p002",
+      2
+     ],
+     [
+      "p011",
+      2
+     ],
+     [
+      "p013",
+      2
+     ],
+     [
+      "p017",
+      2
+     ],
+     [
+      "p019",
+      2
+     ],
+     [
+      "p036",
+      2
+     ],
+     [
+      "p038",
+      2
+     ],
+     [
+      "p041",
+      2
+     ],
+     [
+      "p045",
+      2
+     ],
+     [
+      "p047",
+      2
+     ],
+     [
+      "p051",
+      2
+     ],
+     [
+      "p052",
+      2
+     ],
+     [
+      "p054",
+      2
+     ],
+     [
+      "p057",
+      2
+     ],
+     [
+      "p058",
+      2
+     ],
+     [
+      "p060",
+      2
+     ],
+     [
+      "p069",
+      2
+     ],
+     [
+      "p072",
+      2
+     ],
+     [
+      "p074",
+      2
+     ],
+     [
+      "p077",
+      2
+     ],
+     [
+      "p082",
+      2
+     ],
+     [
+      "p087",
+      2
+     ],
+     [
+      "p088",
+      2
+     ],
+     [
+      "p094",
+      2
+     ],
+     [
+      "p096",
+      2
+     ],
+     [
+      "p103",
+      2
+     ],
+     [
+      "p104",
+      2
+     ],
+     [
+      "p106",
+      2
+     ],
+     [
+      "p114",
+      2
+     ],
+     [
+      "p120",
+      2
+     ],
+     [
+      "p122",
+      2
+     ],
+     [
+      "p127",
+      2
+     ],
+     [
+      "p129",
+      2
+     ],
+     [
+      "p130",
+      2
+     ],
+     [
+      "p132",
+      2
+     ],
+     [
+      "p144",
+      2
+     ],
+     [
+      "p146",
+      2
+     ],
+     [
+      "p148",
+      2
+     ],
+     [
+      "p149",
+      2
+     ],
+     [
+      "p153",
+      2
+     ],
+     [
+      "p164",
+      2
+     ],
+     [
+      "p166",
+      2
+     ],
+     [
+      "p167",
+      2
+     ],
+     [
+      "p170",
+      2
+     ],
+     [
+      "p171",
+      2
+     ],
+     [
+      "p179",
+      2
+     ],
+     [
+      "p181",
+      2
+     ],
+     [
+      "p196",
+      2
+     ],
+     [
+      "p199",
+      2
+     ],
+     [
+      "p200",
+      2
+     ],
+     [
+      "p201",
+      2
+     ],
+     [
+      "p204",
+      2
+     ],
+     [
+      "p211",
+      2
+     ],
+     [
+      "p216",
+      2
+     ],
+     [
+      "p217",
+      2
+     ],
+     [
+      "p219",
+      2
+     ],
+     [
+      "p223",
+      2
+     ],
+     [
+      "p226",
+      2
+     ],
+     [
+      "p227",
+      2
+     ],
+     [
+      "p231",
+      2
+     ],
+     [
+      "p234",
+      2
+     ],
+     [
+      "p237",
+      2
+     ],
+     [
+      "p241",
+      2
+     ],
+     [
+      "p242",
+      2
+     ],
+     [
+      "p247",
+      2
+     ],
+     [
+      "p003",
+      3
+     ],
+     [
+      "p006",
+      3
+     ],
+     [
+      "p008",
+      3
+     ],
+     [
+      "p014",
+      3
+     ],
+     [
+      "p021",
+      3
+     ],
+     [
+      "p029",
+      3
+     ],
+     [
+      "p042",
+      3
+     ],
+     [
+      "p050",
+      3
+     ],
+     [
+      "p061",
+      3
+     ],
+     [
+      "p064",
+      3
+     ],
+     [
+      "p066",
+      3
+     ],
+     [
+      "p070",
+      3
+     ],
+     [
+      "p073",
+      3
+     ],
+     [
+      "p078",
+      3
+     ],
+     [
+      "p079",
+      3
+     ],
+     [
+      "p091",
+      3
+     ],
+     [
+      "p097",
+      3
+     ],
+     [
+      "p098",
+      3
+     ],
+     [
+      "p108",
+      3
+     ],
+     [
+      "p109",
+      3
+     ],
+     [
+      "p113",
+      3
+     ],
+     [
+      "p116",
+      3
+     ],
+     [
+      "p123",
+      3
+     ],
+     [
+      "p124",
+      3
+     ],
+     [
+      "p125",
+      3
+     ],
+     [
+      "p133",
+      3
+     ],
+     [
+      "p134",
+      3
+     ],
+     [
+      "p145",
+      3
+     ],
+     [
+      "p147",
+      3
+     ],
+     [
+      "p150",
+      3
+     ],
+     [
+      "p152",
+      3
+     ],
+     [
+      "p156",
+      3
+     ],
+     [
+      "p158",
+      3
+     ],
+     [
+      "p172",
+      3
+     ],
+     [
+      "p174",
+      3
+     ],
+     [
+      "p178",
+      3
+     ],
+     [
+      "p190",
+      3
+     ],
+     [
+      "p193",
+      3
+     ],
+     [
+      "p194",
+      3
+     ],
+     [
+      "p195",
+      3
+     ],
+     [
+      "p207",
+      3
+     ],
+     [
+      "p213",
+      3
+     ],
+     [
+      "p218",
+      3
+     ],
+     [
+      "p220",
+      3
+     ],
+     [
+      "p225",
+      3
+     ],
+     [
+      "p235",
+      3
+     ],
+     [
+      "p240",
+      3
+     ],
+     [
+      "p245",
+      3
+     ]
+    ],
+    "PowerPoint": [
+     [
+      "p080",
+      1
+     ],
+     [
+      "p095",
+      1
+     ],
+     [
+      "p112",
+      1
+     ],
+     [
+      "p115",
+      1
+     ],
+     [
+      "p121",
+      1
+     ],
+     [
+      "p143",
+      1
+     ],
+     [
+      "p157",
+      1
+     ],
+     [
+      "p159",
+      1
+     ],
+     [
+      "p175",
+      1
+     ],
+     [
+      "p209",
+      1
+     ],
+     [
+      "p222",
+      1
+     ],
+     [
+      "p011",
+      2
+     ],
+     [
+      "p013",
+      2
+     ],
+     [
+      "p016",
+      2
+     ],
+     [
+      "p018",
+      2
+     ],
+     [
+      "p019",
+      2
+     ],
+     [
+      "p020",
+      2
+     ],
+     [
+      "p025",
+      2
+     ],
+     [
+      "p033",
+      2
+     ],
+     [
+      "p035",
+      2
+     ],
+     [
+      "p040",
+      2
+     ],
+     [
+      "p047",
+      2
+     ],
+     [
+      "p049",
+      2
+     ],
+     [
+      "p051",
+      2
+     ],
+     [
+      "p052",
+      2
+     ],
+     [
+      "p054",
+      2
+     ],
+     [
+      "p060",
+      2
+     ],
+     [
+      "p063",
+      2
+     ],
+     [
+      "p065",
+      2
+     ],
+     [
+      "p068",
+      2
+     ],
+     [
+      "p074",
+      2
+     ],
+     [
+      "p076",
+      2
+     ],
+     [
+      "p077",
+      2
+     ],
+     [
+      "p081",
+      2
+     ],
+     [
+      "p085",
+      2
+     ],
+     [
+      "p087",
+      2
+     ],
+     [
+      "p088",
+      2
+     ],
+     [
+      "p094",
+      2
+     ],
+     [
+      "p100",
+      2
+     ],
+     [
+      "p101",
+      2
+     ],
+     [
+      "p103",
+      2
+     ],
+     [
+      "p106",
+      2
+     ],
+     [
+      "p114",
+      2
+     ],
+     [
+      "p117",
+      2
+     ],
+     [
+      "p118",
+      2
+     ],
+     [
+      "p126",
+      2
+     ],
+     [
+      "p131",
+      2
+     ],
+     [
+      "p132",
+      2
+     ],
+     [
+      "p135",
+      2
+     ],
+     [
+      "p136",
+      2
+     ],
+     [
+      "p146",
+      2
+     ],
+     [
+      "p148",
+      2
+     ],
+     [
+      "p153",
+      2
+     ],
+     [
+      "p162",
+      2
+     ],
+     [
+      "p166",
+      2
+     ],
+     [
+      "p169",
+      2
+     ],
+     [
+      "p170",
+      2
+     ],
+     [
+      "p173",
+      2
+     ],
+     [
+      "p176",
+      2
+     ],
+     [
+      "p177",
+      2
+     ],
+     [
+      "p179",
+      2
+     ],
+     [
+      "p188",
+      2
+     ],
+     [
+      "p192",
+      2
+     ],
+     [
+      "p204",
+      2
+     ],
+     [
+      "p208",
+      2
+     ],
+     [
+      "p210",
+      2
+     ],
+     [
+      "p211",
+      2
+     ],
+     [
+      "p216",
+      2
+     ],
+     [
+      "p219",
+      2
+     ],
+     [
+      "p226",
+      2
+     ],
+     [
+      "p228",
+      2
+     ],
+     [
+      "p230",
+      2
+     ],
+     [
+      "p231",
+      2
+     ],
+     [
+      "p241",
+      2
+     ],
+     [
+      "p242",
+      2
+     ],
+     [
+      "p243",
+      2
+     ],
+     [
+      "p246",
+      2
+     ],
+     [
+      "p001",
+      3
+     ],
+     [
+      "p003",
+      3
+     ],
+     [
+      "p004",
+      3
+     ],
+     [
+      "p014",
+      3
+     ],
+     [
+      "p015",
+      3
+     ],
+     [
+      "p024",
+      3
+     ],
+     [
+      "p027",
+      3
+     ],
+     [
+      "p031",
+      3
+     ],
+     [
+      "p039",
+      3
+     ],
+     [
+      "p042",
+      3
+     ],
+     [
+      "p050",
+      3
+     ],
+     [
+      "p056",
+      3
+     ],
+     [
+      "p062",
+      3
+     ],
+     [
+      "p066",
+      3
+     ],
+     [
+      "p070",
+      3
+     ],
+     [
+      "p073",
+      3
+     ],
+     [
+      "p079",
+      3
+     ],
+     [
+      "p084",
+      3
+     ],
+     [
+      "p091",
+      3
+     ],
+     [
+      "p093",
+      3
+     ],
+     [
+      "p097",
+      3
+     ],
+     [
+      "p098",
+      3
+     ],
+     [
+      "p107",
+      3
+     ],
+     [
+      "p108",
+      3
+     ],
+     [
+      "p109",
+      3
+     ],
+     [
+      "p113",
+      3
+     ],
+     [
+      "p116",
+      3
+     ],
+     [
+      "p124",
+      3
+     ],
+     [
+      "p125",
+      3
+     ],
+     [
+      "p133",
+      3
+     ],
+     [
+      "p134",
+      3
+     ],
+     [
+      "p138",
+      3
+     ],
+     [
+      "p140",
+      3
+     ],
+     [
+      "p142",
+      3
+     ],
+     [
+      "p147",
+      3
+     ],
+     [
+      "p155",
+      3
+     ],
+     [
+      "p158",
+      3
+     ],
+     [
+      "p172",
+      3
+     ],
+     [
+      "p174",
+      3
+     ],
+     [
+      "p178",
+      3
+     ],
+     [
+      "p185",
+      3
+     ],
+     [
+      "p187",
+      3
+     ],
+     [
+      "p189",
+      3
+     ],
+     [
+      "p190",
+      3
+     ],
+     [
+      "p191",
+      3
+     ],
+     [
+      "p193",
+      3
+     ],
+     [
+      "p198",
+      3
+     ],
+     [
+      "p207",
+      3
+     ],
+     [
+      "p218",
+      3
+     ],
+     [
+      "p224",
+      3
+     ],
+     [
+      "p245",
+      3
+     ],
+     [
+      "p250",
+      3
+     ],
+     [
+      "p007",
+      4
+     ]
+    ],
+    "dziennikarstwo danych": [
+     [
+      "p071",
+      1
+     ],
+     [
+      "p009",
+      2
+     ],
+     [
+      "p011",
+      2
+     ],
+     [
+      "p060",
+      2
+     ],
+     [
+      "p072",
+      2
+     ],
+     [
+      "p074",
+      2
+     ],
+     [
+      "p132",
+      2
+     ],
+     [
+      "p135",
+      2
+     ],
+     [
+      "p137",
+      2
+     ],
+     [
+      "p149",
+      2
+     ],
+     [
+      "p164",
+      2
+     ],
+     [
+      "p177",
+      2
+     ],
+     [
+      "p179",
+      2
+     ],
+     [
+      "p196",
+      2
+     ],
+     [
+      "p199",
+      2
+     ],
+     [
+      "p031",
+      3
+     ],
+     [
+      "p042",
+      3
+     ],
+     [
+      "p044",
+      3
+     ],
+     [
+      "p055",
+      3
+     ],
+     [
+      "p089",
+      3
+     ],
+     [
+      "p151",
+      3
+     ],
+     [
+      "p155",
+      3
+     ],
+     [
+      "p156",
+      3
+     ],
+     [
+      "p187",
+      3
+     ],
+     [
+      "p213",
+      3
+     ]
+    ],
+    "montaż wideo": [
+     [
+      "p009",
+      2
+     ],
+     [
+      "p018",
+      2
+     ],
+     [
+      "p074",
+      2
+     ],
+     [
+      "p135",
+      2
+     ],
+     [
+      "p137",
+      2
+     ],
+     [
+      "p149",
+      2
+     ],
+     [
+      "p164",
+      2
+     ],
+     [
+      "p179",
+      2
+     ],
+     [
+      "p196",
+      2
+     ],
+     [
+      "p230",
+      2
+     ],
+     [
+      "p031",
+      3
+     ],
+     [
+      "p042",
+      3
+     ],
+     [
+      "p055",
+      3
+     ],
+     [
+      "p059",
+      3
+     ],
+     [
+      "p089",
+      3
+     ],
+     [
+      "p147",
+      3
+     ],
+     [
+      "p151",
+      3
+     ],
+     [
+      "p155",
+      3
+     ],
+     [
+      "p156",
+      3
+     ],
+     [
+      "p187",
+      3
+     ]
+    ]
+   }
+  }
  }
 };
 
@@ -23197,7 +24997,143 @@ function sourceFigure({ num = 'Rysunek' } = {}) {
     caption(`Profil Oli ułożony jak w serwisie LinkedIn i jego miejsce w trzech plikach. Serwis daje prace, szkołę, umiejętności, kontakty i rekomendacje. Wspólną firmę wylicza badacz.`));
 }
 
-__modules["../../analiza-trendow-w-internecie/src/figures5.js"] = { "unrollScheme": unrollScheme, "weightScheme": weightScheme, "tiesScheme": tiesScheme, "pathScheme": pathScheme, "segmentScheme": segmentScheme, "resultVsGoal": resultVsGoal, "networkFigure": networkFigure, "skillsFigure": skillsFigure, "relationsFigure": relationsFigure, "sourceFigure": sourceFigure };
+const pct = (x) => `${(x * 100).toFixed(1).replace('.', ',')}%`;
+const kro = (d) => `${d} ${fewMany(d, 'krok', 'kroki', 'kroków')}`;
+
+/**
+ * 5.3 after Lab 2, the skills Ola lacks for Kwerenda: every skill of Kwerenda's current staff,
+ * how many of them have it, whether Ola has it; a click on a missing one shows who in her network
+ * has it and how many steps away.
+ */
+function gapFigure({ num = 'Rysunek' } = {}) {
+  const g = GENERATED5.figures.gap;
+  const P = GENERATED5.people;
+  const has = new Set(g.ola);
+  const state = { pick: g.lack[0] };
+  const host = el('div');
+  const draw = () => {
+    const t = state.pick && g.teach[state.pick];
+    const near = t ? t.filter(([, d]) => d === 1) : [];
+    const detail = !t ? 'Kliknij umiejętność, której Oli brakuje.'
+      : `**${state.pick}** ${fewMany(t.length, 'umie', 'umieją', 'umie')} ${t.length} ${fewMany(t.length, 'osoba', 'osoby', 'osób')} w sieci Oli. ${near.length
+        ? `Osobiście Ola zna ${near.length === 1 ? 'jedną z nich' : `${near.length} z nich`}, ${near.length > 3 ? 'na przykład' : 'to'} ${near.slice(0, 3).map(([id]) => P[id]).join(', ').replace(/\.$/, '')}.`
+        : `Najbliższe takie osoby są ${kro(t[0][1])} od Oli, na przykład ${P[t[0][0]].replace(/\.$/, '')}.`}`;
+    mount(host,
+      el('div.p5-gap', g.kw.map(([s, n]) => el(has.has(s) ? 'div' : 'button', {
+        type: has.has(s) ? undefined : 'button',
+        class: ['p5-gap-row', has.has(s) ? 'p5-gap-has' : 'p5-gap-lack', state.pick === s ? 'p5-on' : ''].filter(Boolean).join(' '),
+        'data-skill': s, onClick: has.has(s) ? undefined : () => { state.pick = state.pick === s ? null : s; draw(); },
+      },
+      el('span.p5-skillname', s),
+      el('span.p5-gap-dots', { 'aria-label': `${n} z ${g.staff} osób w Kwerendzie` }, Array.from({ length: g.staff }, (_, k) => el('i', { class: k < n ? 'p5-dot-on' : '' }))),
+      el('b', has.has(s) ? 'Ola ma' : 'brakuje')))),
+      el('p.p5-detail', { html: rich(detail) }));
+  };
+  draw();
+  const top = g.lack.filter((s) => g.kw.find((r) => r[0] === s)[1] === g.kw.find((r) => r[0] === g.lack[0])[1]);
+  return frame(num, 'Czego Oli brakuje do Kwerendy', host,
+    caption(`Umiejętności ${g.staff} osób, które pracują teraz w Kwerendzie. Kropka to jedna osoba. Najczęściej brakuje Oli ${top.join(', ')}. Kliknij brakującą umiejętność, żeby zobaczyć, kto w sieci Oli może jej tego nauczyć.`));
+}
+
+/** Burt's constraint of `ego` from the ego network: the ties ego–contact plus `ties` among contacts. */
+function constraintOf(contacts, ties) {
+  const nb = new Map(contacts.map((c) => [c, new Set(['ego'])]));
+  nb.set('ego', new Set(contacts));
+  for (const [a, b] of ties) { nb.get(a).add(b); nb.get(b).add(a); }
+  const p = (i, j) => (nb.get(i).has(j) ? 1 / nb.get(i).size : 0);
+  return contacts.reduce((sum, j) => sum + (p('ego', j) + contacts.filter((q) => q !== j).reduce((a, q) => a + p('ego', q) * p(q, j), 0)) ** 2, 0);
+}
+
+/**
+ * 5.4 after Lab 3, Burt's structural holes: two people with the same number of contacts, one
+ * whose contacts do not know each other, one whose contacts all do. A click on a pair of contacts
+ * adds or removes their tie and the constraint follows.
+ */
+function holesFigure({ num = 'Rysunek' } = {}) {
+  const E = GENERATED5.figures.egos;
+  const P = GENERATED5.people;
+  const key = (a, b) => [a, b].sort().join('|');
+  const state = { who: 0, ties: null };
+  const reset = () => { state.ties = new Set(E[state.who].ties.map(([a, b]) => key(a, b))); };
+  reset();
+  const host = el('div');
+  const C = 150;
+  const draw = () => {
+    const e = E[state.who];
+    const n = e.contacts.length;
+    const at = (k) => [C + 105 * Math.cos((2 * Math.PI * k) / n - Math.PI / 2), C + 105 * Math.sin((2 * Math.PI * k) / n - Math.PI / 2)];
+    const pairs = [];
+    for (let i = 0; i < n; i += 1) for (let j = i + 1; j < n; j += 1) pairs.push([i, j]);
+    const ties = pairs.filter(([i, j]) => state.ties.has(key(e.contacts[i], e.contacts[j]))).map(([i, j]) => [e.contacts[i], e.contacts[j]]);
+    const c = constraintOf(e.contacts, ties);
+    const pic = svg('svg', { viewBox: '0 0 300 300', class: 'p5-ego', role: 'img', 'aria-label': `${P[e.id]} i ${n} kontaktów, ${ties.length} relacji między nimi.` },
+      e.contacts.map((_, k) => svg('line', { x1: C, y1: C, x2: at(k)[0], y2: at(k)[1], class: 'p5-ego-spoke' })),
+      pairs.map(([i, j]) => {
+        const on = state.ties.has(key(e.contacts[i], e.contacts[j]));
+        return svg('line', { x1: at(i)[0], y1: at(i)[1], x2: at(j)[0], y2: at(j)[1], class: on ? 'p5-ego-tie p5-ego-on' : 'p5-ego-tie', 'data-pair': key(e.contacts[i], e.contacts[j]), tabindex: 0, role: 'button', 'aria-label': `${P[e.contacts[i]]} i ${P[e.contacts[j]]}: ${on ? 'znają się' : 'nie znają się'}` });
+      }),
+      e.contacts.map((id, k) => svg('g', {},
+        svg('circle', { cx: at(k)[0], cy: at(k)[1], r: 7, class: 'p5-node' }),
+        svg('text', { x: at(k)[0], y: at(k)[1] + (at(k)[1] > C ? 20 : -12), 'text-anchor': 'middle', class: 'p5-ring-label' }, P[id]))),
+      svg('circle', { cx: C, cy: C, r: 13, class: 'p5-node-ola' }),
+      svg('text', { x: C, y: C + 30, 'text-anchor': 'middle', class: 'p5-hub-text-out' }, P[e.id]));
+    const flip = (ev) => { const k = ev.target.getAttribute?.('data-pair') || ev.target.dataset?.pair; if (!k) return; if (state.ties.has(k)) state.ties.delete(k); else state.ties.add(k); draw(); };
+    pic.addEventListener('click', flip);
+    pic.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(ev); } });
+    const changed = ties.length !== e.ties.length || ties.some(([a, b]) => !e.ties.some(([x, y]) => key(x, y) === key(a, b)));
+    mount(host,
+      toggles(E.map((x, k) => [String(k), P[x.id]]), String(state.who), (k) => { state.who = Number(k); reset(); draw(); }),
+      el('div.p5-ego-wrap', pic,
+        el('div.p5-ego-side',
+          el('div.p5-big', el('b', dec(c)), el('span', 'ograniczenie')),
+          el('p', `${ties.length} z ${pairs.length} par kontaktów zna się nawzajem.`),
+          el('p', !ties.length ? 'Kontakty nie znają się bez tej osoby. Do niej trafiają różne wiadomości.' : ties.length === pairs.length ? 'Kontakty i tak się znają. Do tej osoby trafia to samo, co do nich.' : 'Część kontaktów zna się bez tej osoby. Im więcej takich par, tym wyższe ograniczenie.'),
+          changed ? el('button.fg-toggle', { type: 'button', onClick: () => { reset(); draw(); } }, 'Przywróć dane') : null)),
+      el('p.p5-hint', 'Kliknij linię między dwoma kontaktami, żeby je poznać ze sobą albo rozdzielić.'));
+  };
+  draw();
+  const [a, b] = E;
+  return frame(num, 'Dziury strukturalne', host,
+    caption(`${P[a.id]} i ${P[b.id]} mają po ${a.contacts.length} kontaktów. Kontakty pierwszej osoby nie znają się nawzajem, ograniczenie ${dec(a.constraint)}. Kontakty drugiej znają się wszystkie, ograniczenie ${dec(b.constraint)}. Niższe ograniczenie to więcej dziur, które ta osoba łączy.`));
+}
+
+/**
+ * 5.5 after Lab 4, betweenness: the six people with the most relations next to the six most
+ * shortest paths of the whole network pass through. The bridge of Lab 4 is first on the right.
+ */
+function betweenFigure({ num = 'Rysunek' } = {}) {
+  const B = GENERATED5.figures.between;
+  const P = GENERATED5.people;
+  const bridge = GENERATED5.labs.pf4.expect.bridge;
+  const state = { pick: bridge };
+  const host = el('div');
+  const draw = () => {
+    const row = (id, main, rank, other) => el('button', {
+      type: 'button', 'data-id': id,
+      class: ['p5-slope-row', state.pick === id ? 'p5-on' : '', id === bridge ? 'p5-slope-bridge' : ''].filter(Boolean).join(' '),
+      onClick: () => { state.pick = state.pick === id ? null : id; draw(); },
+    }, el('span.p5-id', `${rank}.`), el('span', P[id]), el('b', main), el('span.p5-slope-other', other));
+    const pick = state.pick && (B.top.find((r) => r[0] === state.pick) || B.byDegree.find((r) => r[0] === state.pick));
+    const inTop = B.top.find((r) => r[0] === state.pick);
+    const inDeg = B.byDegree.find((r) => r[0] === state.pick);
+    const relN = inTop ? inTop[2] : inDeg?.[1];
+    const say = !pick ? 'Kliknij osobę, żeby porównać oba miejsca.'
+      : `**${P[state.pick].replace(/\.$/, '')}**. Liczba relacji ${relN}, to ${inTop ? inTop[3] : B.byDegree.indexOf(inDeg) + 1}. miejsce. W pośrednictwie ${inTop ? B.top.indexOf(inTop) + 1 : inDeg[2]}. miejsce.${state.pick === bridge ? ' To most z Lab 4.' : ''}`;
+    mount(host,
+      el('div.p5-slope',
+        el('div.p5-col', el('div.p5-col-title', 'Najwięcej relacji'),
+          B.byDegree.map(([id, d, rb], k) => row(id, String(d), k + 1, `pośr. ${rb}.`))),
+        el('div.p5-col', el('div.p5-col-title', 'Największe pośrednictwo'),
+          B.top.map(([id, b, , rd], k) => row(id, pct(b), k + 1, `rel. ${rd}.`)))),
+      el('p.p5-detail', { html: rich(say) }));
+  };
+  draw();
+  const [first, second] = B.top;
+  return frame(num, 'Pośrednictwo w całej sieci', host,
+    caption(`Najwięcej najkrótszych dróg między parami osób przechodzi przez osobę ${P[first[0]]}, średnio ${pct(first[1])}. W liczbie relacji (${first[2]}) ta osoba jest dopiero na ${first[3]}. miejscu. Najwięcej relacji ma ${P[second[0]]}, w pośrednictwie to drugie miejsce.`));
+}
+
+__modules["../../analiza-trendow-w-internecie/src/figures5.js"] = { "unrollScheme": unrollScheme, "weightScheme": weightScheme, "tiesScheme": tiesScheme, "pathScheme": pathScheme, "segmentScheme": segmentScheme, "resultVsGoal": resultVsGoal, "networkFigure": networkFigure, "skillsFigure": skillsFigure, "relationsFigure": relationsFigure, "sourceFigure": sourceFigure, "gapFigure": gapFigure, "constraintOf": constraintOf, "holesFigure": holesFigure, "betweenFigure": betweenFigure };
 })();
 
 /* ===== src/book/chapter1.js ===== */
@@ -24699,6 +26635,8 @@ const sections = [
       ['kapitał kognitywny', 'suma wag umiejętności jednej osoby'],
     ] },
     { exercise: 'pf2', num: 'Lab 2', title: 'Kto wie najwięcej rzadkich rzeczy?', toc: 'Lab 2. Kapitał kognitywny' },
+    { p: 'Kapitał kognitywny można też czytać od strony celu. Co umieją ludzie, którzy już pracują w Kwerendzie, a czego nie umie Ola? Kto w jej sieci zna te rzeczy, ten może pomóc wiedzą, a nie tylko znajomością.' },
+    { figure: 'p5braki' },
   ]),
 
   step('w5-4', '5.4', 'Kapitał społeczny', [
@@ -24710,6 +26648,12 @@ const sections = [
       ['kapitał społeczny', 'suma wag relacji jednej osoby'],
     ] },
     { exercise: 'pf3', num: 'Lab 3', title: 'Kto ma najbliższe relacje?', toc: 'Lab 3. Kapitał społeczny' },
+    { p: 'Liczba i siła relacji to nie wszystko. Socjolog Ronald Burt zauważył, że ważne jest też, czy Twoje kontakty znają się nawzajem. Jeśli tak, słyszą to samo co Ty. Jeśli nie, jesteś jedyną drogą między nimi i trafiają do Ciebie różne wiadomości. Lukę między ludźmi, których łączy tylko jedna osoba, Burt nazwał dziurą strukturalną.' },
+    { figure: 'p5dziury' },
+    { terms: [
+      ['dziura strukturalna', 'brak relacji między dwoma kontaktami jednej osoby. Ta osoba jest jedyną drogą między nimi'],
+      ['ograniczenie', 'miara Burta od 0 do 1. Im niższe, tym więcej dziur łączy osoba. W networkx liczy ją funkcja nx.constraint'],
+    ] },
   ]),
 
   step('w5-5', '5.5', 'Droga do firmy', [
@@ -24723,6 +26667,11 @@ const sections = [
       ['most', 'osoba, przez którą przechodzi większość najkrótszych dróg między dwiema częściami sieci'],
     ] },
     { exercise: 'pf4', num: 'Lab 4', title: 'Przez kogo do Kwerendy?', toc: 'Lab 4. Droga do firmy' },
+    { p: 'Most z Lab 4 leży na drodze Oli do Kwerendy. To samo pytanie można zadać o całą sieć. Przez kogo przechodzi najwięcej najkrótszych dróg między wszystkimi parami osób? Ta miara to pośrednictwo, a w networkx liczy ją `nx.betweenness_centrality(graf)`.' },
+    { figure: 'p5posrednictwo' },
+    { terms: [
+      ['pośrednictwo', 'średni udział najkrótszych dróg między parami osób, które przechodzą przez daną osobę (betweenness)'],
+    ] },
   ]),
 
   step('w5-6', '5.6', 'Cztery segmenty', [
@@ -25080,7 +27029,7 @@ __modules["../../analiza-trendow-w-internecie/src/tasks5.js"] = { "FILES5": FILE
  * The saved state is shared with the other topics (one course, one report); the ids are new.
  */
 const { BookApp, EXERCISES, ANSWERS, FIGURES, RESTORE } = __modules["src/book/book.js"];
-const { networkFigure, skillsFigure, relationsFigure, sourceFigure } = __modules["../../analiza-trendow-w-internecie/src/figures5.js"];
+const { networkFigure, skillsFigure, relationsFigure, sourceFigure, gapFigure, holesFigure, betweenFigure } = __modules["../../analiza-trendow-w-internecie/src/figures5.js"];
 const { CARDS, cardExercise } = __modules["src/book/figures/project.js"];
 const { gate } = __modules["src/ui/people.js"];
 const { setUp: setUpCourse, restoreOptions, focusSkip } = __modules["../../analiza-trendow-w-internecie/src/main.js"];
@@ -25088,7 +27037,10 @@ const { CHAPTER, NETWORK_FIELDS } = __modules["../../analiza-trendow-w-interneci
 const { labExercise, labAnswer, restoreLab } = __modules["../../analiza-trendow-w-internecie/src/pylab.js"];
 const { LABS5, FILES5, explainError5 } = __modules["../../analiza-trendow-w-internecie/src/tasks5.js"];
 /** The figures of the sections, by the id a chapter block names. */
-const FIGURES5 = { p5zrodlo: sourceFigure, p5siec: networkFigure, p5umiejetnosci: skillsFigure, p5relacje: relationsFigure };
+const FIGURES5 = {
+  p5zrodlo: sourceFigure, p5siec: networkFigure, p5umiejetnosci: skillsFigure, p5braki: gapFigure,
+  p5relacje: relationsFigure, p5dziury: holesFigure, p5posrednictwo: betweenFigure,
+};
 
 /** Make the engine topic 5: the course's stores and strings, then this topic's labs, figures and card. */
 function setUp5() {

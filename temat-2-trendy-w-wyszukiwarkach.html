@@ -2593,8 +2593,23 @@ td.yt-key-v, td.yt-key-c, td.yt-key-k { border-width: 0 0 1px; border-style: sol
 .p5-relrow b { font: 600 12.5px var(--mono); text-align: right; }
 @media (prefers-reduced-motion: reduce) { .p5-relrow .p5-skillbar i { transition: none; } }
 
-/* topic 5 is the last one: no "Następny temat" box for now */
+/* topic 5 and the panel checklist are the last pages: no "Następny temat" box for now */
 .is-t5 #bk-end > aside.bk-note-info { display: none; }
+
+/* ---- the panel checklist (src/figures6.js) */
+.p6-svg { display: block; width: 100%; height: auto; }
+.p6-grid { stroke: var(--line); stroke-width: 1; }
+.p6-tick { font: 11px var(--mono); fill: var(--ink-faint); }
+.p6-val { font: 600 12px var(--mono); fill: var(--ink); }
+.p6-line { fill: none; stroke-width: 2; }
+.p6-main { stroke: var(--accent); } .p6-alt { stroke: var(--series-1); }
+.p6-raw { stroke: var(--line-strong); stroke-width: 1; }
+.p6-bar { fill: var(--accent); }
+.p6-bar.p6-bad { fill: var(--err); }
+.p6-mark { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; }
+.p6-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.p6-small-title { font: 600 13px var(--sans); color: var(--ink-soft); }
+.p6-caption-demo { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--line-strong); font-size: 13.5px; color: var(--ink); }
 
 </style>
 </head>

@@ -2611,6 +2611,27 @@ td.yt-key-v, td.yt-key-c, td.yt-key-k { border-width: 0 0 1px; border-style: sol
 .p6-small-title { font: 600 13px var(--sans); color: var(--ink-soft); }
 .p6-caption-demo { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--line-strong); font-size: 13.5px; color: var(--ink); }
 
+/* ---- topic 5: where the data come from (sourceFigure, 5.1) */
+.p5-src-card { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--bg-panel); }
+.p5-src-top { display: flex; gap: 10px; align-items: stretch; }
+.p5-src-top .p5-src-field { flex: 1; }
+.p5-src-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--ink); font: 700 18px var(--sans); }
+.p5-src-field { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 6px 8px; border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font: 13px var(--sans); cursor: pointer; transition: border-color .2s, box-shadow .2s, background .2s; }
+.p5-src-field:hover { border-color: var(--line-strong); }
+.p5-src-field.p5-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); background: var(--bg-sunken); }
+.p5-src-label { font: 600 11.5px var(--sans); color: var(--ink-soft); text-transform: uppercase; letter-spacing: .03em; }
+.p5-col > .p5-src-field { margin-top: 8px; border: 1.5px dashed var(--line-strong); background: var(--bg-panel); }
+.p5-col > .p5-src-field.p5-on { border-style: solid; border-color: var(--accent); }
+.p5-src-data { margin: 0; padding: 10px 12px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg-panel); font: 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); animation: p5-src-in .35s ease-out; }
+@keyframes p5-src-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .p5-src-data { animation: none; } }
+.p5-src-derived { padding: 6px 8px; border: 1.5px dashed var(--accent); border-radius: 8px; font: 600 12.5px var(--sans); color: var(--accent); }
+.p5-src-missing { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1.5px dashed var(--warn); border-radius: 8px; background: var(--warn-bg); font-size: 13px; }
+.p5-src-missing div { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.p5-src-missing s { font-weight: 600; color: var(--ink); }
+.p5-src-missing span { color: var(--ink-soft); }
+.p5-src-field > span:not(.p5-src-label) { display: block; }
+
 </style>
 </head>
 <body>
@@ -23077,7 +23098,106 @@ function relationsFigure({ num = 'Rysunek' } = {}) {
     caption(`${total} relacji w sieci Oli. Bliskie relacje, czyli wspólna firma i rekomendacja, to ${pct(closeN, total)}% relacji, ale ${pct(closeW, allW)}% sumy wag. Przełącz widok i porównaj.`));
 }
 
-__modules["../../analiza-trendow-w-internecie/src/figures5.js"] = { "unrollScheme": unrollScheme, "weightScheme": weightScheme, "tiesScheme": tiesScheme, "pathScheme": pathScheme, "segmentScheme": segmentScheme, "resultVsGoal": resultVsGoal, "networkFigure": networkFigure, "skillsFigure": skillsFigure, "relationsFigure": relationsFigure };
+/**
+ * 5.1 where the data come from: a profile laid out like one on LinkedIn, a professional social
+ * network, and, field by field, the place it takes in the files. Two kinds of relation are on
+ * the platform (a contact, a recommendation); the shared company is worked out from two job
+ * histories; the last step lists what the platform does not give. Ola's own rows, from the files.
+ */
+function sourceFigure({ num = 'Rysunek' } = {}) {
+  const PROF = JSON.parse(GENERATED5.files['profile.json']);
+  const ola = PROF.ola;
+  const byId = new Map(PROF.siec.map((p) => [p.id, p]));
+  const rel = GENERATED5.files['relacje.csv'].trim().split('\n');
+  const head = rel[0];
+  const mine = rel.slice(1).map((l) => l.split(',')).filter(([a, b]) => a === 'ola' || b === 'ola');
+  const of = (t) => mine.filter((r) => r[2] === t);
+  const other = (r) => (r[0] === 'ola' ? r[1] : r[0]);
+  const firms = GENERATED5.files['firmy.csv'].trim().split('\n');
+  const firmRows = firms.filter((l, k) => k === 0 || ola.prace.some((j) => l.startsWith(`${j.firma},`)));
+  const ankiet = firms.find((l) => l.startsWith(`${ola.prace[ola.prace.length - 1].firma},`)).split(',');
+  // a shared company Ola's own jobs show: a partner who worked there in the same years
+  const yr = (j) => (j.do === '' ? `${j.od}–dziś` : j.od === j.do ? String(j.od) : `${j.od}–${j.do}`);
+  const span = (j) => [j.od, j.do === '' ? 9999 : j.do];
+  const together = of('wspolna_firma').map((r) => {
+    const p = byId.get(other(r));
+    for (const j of ola.prace) for (const k of p.prace) {
+      if (j.firma === k.firma && span(j)[0] <= span(k)[1] && span(k)[0] <= span(j)[1]) return { r, p, j, k };
+    }
+    return null;
+  }).find(Boolean);
+  const rec = of('rekomendacja')[0];
+  const recP = byId.get(other(rec));
+  const n = mine.length;
+  const kont = fewMany(n, 'kontakt', 'kontakty', 'kontaktów');
+  const jobsJson = ['"prace": ['].concat(ola.prace.map((j) => `  {"firma": "${j.firma}", "stanowisko": "${j.stanowisko}", "od": ${j.od}, "do": ${j.do === '' ? '""' : j.do}},`), [']']);
+  const MISSING = [
+    ['wiek i płeć', 'serwis ich nie pokazuje'],
+    ['zarobki', 'nikt ich nie wpisuje'],
+    ['wiadomości', 'kto z kim pisze, widzi tylko serwis'],
+    ['znajomi spoza serwisu', 'rodzina, sąsiedzi, ludzie bez profilu'],
+    ['czy umiejętności są prawdziwe', 'każdy wpisuje je sam'],
+  ];
+  const STEPS = [
+    { f: null, say: 'Tak wygląda profil w serwisie zawodowym, takim jak LinkedIn. Każde pole trafia w inne miejsce danych.', file: null },
+    { f: 'imie', say: 'Imię i kraj trafiają do pliku `profile.json`. Każda osoba dostaje też `id`, po którym łączymy pliki.', file: 'profile.json', lines: [`"id": "${ola.id}",`, `"imie": "${ola.imie}",`, `"kraj": "${ola.kraj}",`] },
+    { f: 'szkola', say: 'Wykształcenie to pole `szkola`. W naszych danych każda osoba ma jedną szkołę.', file: 'profile.json', lines: [`"szkola": "${ola.szkola}",`] },
+    { f: 'prace', say: 'Doświadczenie to lista prac w środku profilu. Puste `do` znaczy, że ktoś pracuje tam dziś. Z tej listy Lab 1 robi tabelę prac.', file: 'profile.json', lines: jobsJson },
+    { f: 'umiejetnosci', say: 'Umiejętności każdy wpisuje sam. Z nich Lab 2 liczy kapitał kognitywny.', file: 'profile.json', lines: [`"umiejetnosci": [${ola.umiejetnosci.map((s) => `"${s}"`).join(', ')}]`] },
+    { f: 'kontakty', say: `Kontakt to para osób. W pliku \`relacje.csv\` jedna para to jeden wiersz. ${ola.imie} ma ${n} ${kont}, więc ${n} ${fewMany(n, 'wiersz', 'wiersze', 'wierszy')}. Z nich liczą Lab 3, 4 i 5.`, file: 'relacje.csv', lines: [head, ...of('znajomosc').slice(0, 3).map((r) => r.join(',')), `… i jeszcze ${n - 3} ${fewMany(n - 3, 'wiersz', 'wiersze', 'wierszy')} z Olą`] },
+    { f: 'rekomendacje', say: `Rekomendację jedna osoba pisze na profilu drugiej. To najsilniejszy typ relacji w pliku. Olę łączy taka relacja z osobą ${recP.imie.replace(/\.$/, '')}.`, file: 'relacje.csv', lines: [head, rec.join(',')] },
+    { f: 'wspolna', say: `Wspólnej firmy nie ma w profilu. Badacz wylicza ją z dwóch list prac. ${ola.imie} i ${together.p.imie} mają w historii firmę ${together.j.firma} w tych samych latach.`, file: 'relacje.csv', lines: [head, together.r.join(','), '', `${ola.imie}: ${together.j.firma}, ${yr(together.j)}`, `${together.p.imie}: ${together.k.firma}, ${yr(together.k)}`] },
+    { f: 'firma', say: `Strona firmy podaje branżę i wielkość. To plik \`firmy.csv\`, ${firms.length - 1} firm. Przyda się do własnych pytań.`, file: 'firmy.csv', lines: firmRows },
+    { f: 'brak', say: 'Czego serwis nie daje. Kapitały liczymy z tego, co ludzie pokazują w serwisie, a nie z tego, co naprawdę mają.', file: null },
+  ];
+  const last = STEPS.length - 1;
+  const state = { at: 0, timer: null };
+  const host = el('div.p5-scheme');
+  const stop = () => { clearInterval(state.timer); state.timer = null; };
+  const jump = (f) => { stop(); state.at = STEPS.findIndex((s) => s.f === f); draw(); };
+  const on = (...f) => f.includes(STEPS[state.at].f);
+  const field = (f, title, ...body) => el('button', {
+    type: 'button', class: ['p5-src-field', on(f) || (on('wspolna') && (f === 'prace' || f === 'kontakty')) ? 'p5-on' : ''].filter(Boolean).join(' '), 'data-f': f,
+    onClick: () => jump(f),
+  }, el('span.p5-src-label', title), ...body);
+  const card = () => el('div.p5-src-card',
+    el('div.p5-src-top', el('span.p5-src-avatar', { 'aria-hidden': 'true' }, ola.imie[0]),
+      field('imie', 'Imię i kraj', el('b', ola.imie), el('span', ola.kraj))),
+    field('prace', 'Doświadczenie', ...ola.prace.slice().reverse().map((j) => el('span', `${j.stanowisko}, ${j.firma}, ${yr(j)}`))),
+    field('szkola', 'Wykształcenie', el('span', ola.szkola)),
+    field('umiejetnosci', 'Umiejętności', el('span.p5-jobs', ola.umiejetnosci.map((s) => el('span.p5-job', s)))),
+    field('kontakty', 'Kontakty', el('span', `${n} ${kont}`)),
+    field('rekomendacje', 'Rekomendacje', el('span', `${of('rekomendacja').length}, z osobą ${recP.imie}`)),
+    on('wspolna') ? el('div.p5-src-derived', 'Doświadczenie + Kontakty → wspólna firma') : null,
+    on('brak') ? el('div.p5-src-missing', MISSING.map(([a, b]) => el('div', el('s', a), el('span', b)))) : null);
+  const page = () => field('firma', 'Strona firmy', el('b', ankiet[0]), el('span', `${ankiet[1]}, ${ankiet[2]} pracowników`));
+  const data = () => {
+    const s = STEPS[state.at];
+    if (!s.file) return el('div.p5-col.p5-col-wait', el('span', state.at === 0 ? 'Tu pokaże się miejsce w danych.' : 'Tych rzeczy nie ma w żadnym pliku.'));
+    return el('div.p5-col', el('div.p5-col-title', `Plik ${s.file}`), el('pre.p5-src-data', s.lines.join('\n')));
+  };
+  const draw = () => {
+    const at = state.at;
+    mount(host,
+      el('p.p5-say', { 'aria-live': 'polite' }, el('span.p5-step', `${at + 1}/${STEPS.length}`), el('span', { html: rich(STEPS[at].say) })),
+      el('div.p5-stage', el('div.p5-col', card(), page()), data()),
+      el('p.p5-hint', 'Kliknij pole profilu, żeby zobaczyć jego miejsce w danych.'),
+      el('div.p5-controls',
+        el('button.fg-toggle', { type: 'button', 'aria-label': 'Poprzedni krok', disabled: at === 0, onClick: () => { stop(); state.at -= 1; draw(); } }, '‹'),
+        el('button.fg-toggle', { type: 'button', onClick: () => {
+          if (state.timer) { stop(); draw(); return; }
+          if (state.at >= last) state.at = 0;
+          state.timer = setInterval(() => { if (state.at < last) { state.at += 1; draw(); } if (state.at >= last) { stop(); draw(); } }, 3200);
+          draw();
+        } }, state.timer ? '❚❚ Pauza' : '▶ Odtwórz'),
+        el('button.fg-toggle', { type: 'button', 'aria-label': 'Następny krok', disabled: at >= last, onClick: () => { stop(); state.at += 1; draw(); } }, '›')));
+  };
+  draw();
+  return frame(num, 'Skąd są te dane', host,
+    caption(`Profil Oli ułożony jak w serwisie LinkedIn i jego miejsce w trzech plikach. Serwis daje prace, szkołę, umiejętności, kontakty i rekomendacje. Wspólną firmę wylicza badacz.`));
+}
+
+__modules["../../analiza-trendow-w-internecie/src/figures5.js"] = { "unrollScheme": unrollScheme, "weightScheme": weightScheme, "tiesScheme": tiesScheme, "pathScheme": pathScheme, "segmentScheme": segmentScheme, "resultVsGoal": resultVsGoal, "networkFigure": networkFigure, "skillsFigure": skillsFigure, "relationsFigure": relationsFigure, "sourceFigure": sourceFigure };
 })();
 
 /* ===== src/book/chapter1.js ===== */
@@ -24544,7 +24664,9 @@ const step = (id, num, title, blocks) => ({ id, num, title, meeting: 0, parts: [
 const sections = [
   step('w5-1', '5.1', 'Ola i jej sieć', [
     { p: 'Ola skończyła Informatykę Społeczną i chce pracować w firmie Kwerenda. Zna sporo ludzi z praktyk, ze stażu i ze studiów. Pytanie tego spotkania brzmi: kto w jej sieci może jej pomóc i czym, znajomościami czy wiedzą?' },
-    { p: `Sieć Oli to ${E1.people} osób. O każdej wiemy to, co sama pokazuje w profilu, czyli prace, szkołę i umiejętności. Wiemy też, kto kogo zna i jak blisko.` },
+    { p: `Dane pochodzą z serwisu LinkedIn, sieci społecznościowej do spraw pracy. Ludzie pokazują tam prace, szkołę i umiejętności, a kontakty łączą ich w sieć. Serwis daje jedne dane i nie daje innych. Zobacz, które pole profilu trafia do którego pliku.` },
+    { figure: 'p5zrodlo' },
+    { p: `Sieć Oli to ${E1.people} osób. O każdej wiemy to, co sama pokazuje w profilu. Wiemy też, kto kogo zna i jak blisko.` },
     { figure: 'p5siec' },
     { steps: [
       ['Profil', 'jedna osoba, wiele prac, więc dwie tabele'],
@@ -24553,9 +24675,10 @@ const sections = [
       ['Droga', 'przez kogo Ola dojdzie do Kwerendy'],
       ['Segmenty', 'cztery rodzaje ludzi z dwóch kapitałów'],
     ] },
-    { note: 'Wszystkie dane w tym temacie są wymyślone. Osoby, firmy, szkoły, prace i znajomości nie istnieją naprawdę. Dane mają tylko kształt prawdziwych profili zawodowych.', tone: 'info' },
+    { note: 'Wszystkie dane w tym temacie są wymyślone. Osoby, firmy, szkoły, prace i znajomości nie istnieją naprawdę. Dane mają tylko kształt prawdziwych profili z serwisu LinkedIn.', tone: 'info' },
     { terms: [
-      ['profil', 'to, co osoba pokazuje o sobie na platformie, na przykład prace, szkołę i umiejętności'],
+      ['profil', 'to, co osoba pokazuje o sobie w serwisie, na przykład prace, szkołę i umiejętności'],
+      ['LinkedIn', 'serwis społecznościowy do spraw pracy. Profil jest tam życiorysem, a kontakty siecią zawodową'],
       ['sieć', 'osoby i relacje między nimi'],
       ['kapitał', 'zasób, z którego można skorzystać. Tu to wiedza albo znajomości'],
     ] },
@@ -24957,7 +25080,7 @@ __modules["../../analiza-trendow-w-internecie/src/tasks5.js"] = { "FILES5": FILE
  * The saved state is shared with the other topics (one course, one report); the ids are new.
  */
 const { BookApp, EXERCISES, ANSWERS, FIGURES, RESTORE } = __modules["src/book/book.js"];
-const { networkFigure, skillsFigure, relationsFigure } = __modules["../../analiza-trendow-w-internecie/src/figures5.js"];
+const { networkFigure, skillsFigure, relationsFigure, sourceFigure } = __modules["../../analiza-trendow-w-internecie/src/figures5.js"];
 const { CARDS, cardExercise } = __modules["src/book/figures/project.js"];
 const { gate } = __modules["src/ui/people.js"];
 const { setUp: setUpCourse, restoreOptions, focusSkip } = __modules["../../analiza-trendow-w-internecie/src/main.js"];
@@ -24965,7 +25088,7 @@ const { CHAPTER, NETWORK_FIELDS } = __modules["../../analiza-trendow-w-interneci
 const { labExercise, labAnswer, restoreLab } = __modules["../../analiza-trendow-w-internecie/src/pylab.js"];
 const { LABS5, FILES5, explainError5 } = __modules["../../analiza-trendow-w-internecie/src/tasks5.js"];
 /** The figures of the sections, by the id a chapter block names. */
-const FIGURES5 = { p5siec: networkFigure, p5umiejetnosci: skillsFigure, p5relacje: relationsFigure };
+const FIGURES5 = { p5zrodlo: sourceFigure, p5siec: networkFigure, p5umiejetnosci: skillsFigure, p5relacje: relationsFigure };
 
 /** Make the engine topic 5: the course's stores and strings, then this topic's labs, figures and card. */
 function setUp5() {

@@ -2593,6 +2593,9 @@ td.yt-key-v, td.yt-key-c, td.yt-key-k { border-width: 0 0 1px; border-style: sol
 .p5-relrow b { font: 600 12.5px var(--mono); text-align: right; }
 @media (prefers-reduced-motion: reduce) { .p5-relrow .p5-skillbar i { transition: none; } }
 
+/* topic 5 is the last one: no "Następny temat" box for now */
+.is-t5 #bk-end > aside.bk-note-info { display: none; }
+
 </style>
 </head>
 <body>
@@ -24611,7 +24614,8 @@ const CHAPTER = {
   minutes: false,
   plan: false,
   card: 'raport5',
-  next: 'Teraz projekt. Karty z pięciu tematów to gotowe części raportu i panelu informacyjnego.',
+  // the last topic: no next-topic line yet (the author's decision, 2026-12-01); main5.js hides the box
+  next: '',
   course: COURSE,
   siteNav: ['home'],
   sections,
@@ -24964,6 +24968,8 @@ function setUp5() {
 class TopicApp5 {
   constructor(host) {
     setUp5();
+    // the last topic has no next-topic line for now; is.css hides the engine's empty box on this page
+    document.body.classList.add('is-t5');
     gate(host, () => { this.book = new BookApp(host, CHAPTER); focusSkip(); }, restoreOptions(CHAPTER));
   }
 }

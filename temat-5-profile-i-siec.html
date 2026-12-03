@@ -26657,7 +26657,7 @@ const step = (id, num, title, blocks) => ({ id, num, title, meeting: 0, parts: [
 const sections = [
   step('w5-1', '5.1', 'Ola i jej sieć', [
     { p: 'Ola skończyła Informatykę Społeczną i chce pracować w firmie Kwerenda. Zna sporo ludzi z praktyk, ze stażu i ze studiów. Pytanie tego spotkania brzmi: kto w jej sieci może jej pomóc i czym, znajomościami czy wiedzą?' },
-    { p: `Dane pochodzą z serwisu LinkedIn, sieci społecznościowej do spraw pracy. Ludzie pokazują tam prace, szkołę i umiejętności, a kontakty łączą ich w sieć. Serwis daje jedne dane i nie daje innych. Zobacz, które pole profilu trafia do którego pliku.` },
+    { p: `Dane mają kształt danych z serwisu LinkedIn, sieci społecznościowej do spraw pracy. Ludzie pokazują tam prace, szkołę i umiejętności, a kontakty łączą ich w sieć. Serwis daje jedne dane i nie daje innych. Zobacz, które pole profilu trafia do którego pliku.` },
     { figure: 'p5zrodlo' },
     { p: `Sieć Oli to ${E1.people} osób. O każdej wiemy to, co sama pokazuje w profilu. Wiemy też, kto kogo zna i jak blisko.` },
     { figure: 'p5siec' },
@@ -26668,7 +26668,7 @@ const sections = [
       ['Droga', 'przez kogo Ola dojdzie do Kwerendy'],
       ['Segmenty', 'cztery rodzaje ludzi z dwóch kapitałów'],
     ] },
-    { note: 'Wszystkie dane w tym temacie są wymyślone. Osoby, firmy, szkoły, prace i znajomości nie istnieją naprawdę. Dane mają tylko kształt prawdziwych profili z serwisu LinkedIn.', tone: 'info' },
+    { note: 'Wszystkie dane w tym temacie są wymyślone. Osoby, firmy, szkoły, prace i znajomości nie istnieją naprawdę. Dane mają tylko kształt prawdziwych profili z serwisu LinkedIn. Prawdziwych profili nie wolno po prostu pobrać. Regulamin serwisu zabrania automatycznego zbierania danych, a profil to dane osobowe chronione przez RODO. Badacz potrzebuje zgody osób albo umowy z serwisem.', tone: 'info' },
     { terms: [
       ['profil', 'to, co osoba pokazuje o sobie w serwisie, na przykład prace, szkołę i umiejętności'],
       ['LinkedIn', 'serwis społecznościowy do spraw pracy. Profil jest tam życiorysem, a kontakty siecią zawodową'],
@@ -26689,7 +26689,7 @@ const sections = [
     { p: `Dlatego każda umiejętność dostaje wagę. To logarytm naturalny z liczby osób w sieci podzielonej przez liczbę osób, które ją mają. Umiejętność jednej osoby na ${F2.N} waży ln(${F2.N}) = ${dec(Math.log(F2.N))}. Umiejętność co drugiej osoby waży ln(2) = ${dec(Math.log(2))}. Kapitał osoby to suma wag jej umiejętności.` },
     { terms: [
       ['waga rzadkości', 'ln(liczba osób / ile osób ma umiejętność). Tak samo wyszukiwarki ważą rzadkie słowa w dokumentach (IDF)'],
-      ['kapitał kognitywny', 'suma wag umiejętności jednej osoby'],
+      ['kapitał kognitywny', 'suma wag umiejętności jednej osoby. W literaturze bliżej temu kapitał ludzki, bo słowem kognitywny opisuje się tam też wspólny język grupy'],
     ] },
     { exercise: 'pf2', num: 'Lab 2', title: 'Kto wie najwięcej rzadkich rzeczy?', toc: 'Lab 2. Kapitał kognitywny' },
     { p: 'Kapitał kognitywny można też czytać od strony celu. Co umieją ludzie, którzy już pracują w Kwerendzie, a czego nie umie Ola? Kto w jej sieci zna te rzeczy, ten może pomóc wiedzą, a nie tylko znajomością.' },
@@ -26697,7 +26697,7 @@ const sections = [
   ]),
 
   step('w5-4', '5.4', 'Kapitał społeczny', [
-    { p: 'Kapitał społeczny to to, kogo ktoś zna. Najprościej policzyć relacje. Ale relacje nie są takie same. Ktoś, kto kliknął „znam”, pomoże mniej niż ktoś, kto pracował z Tobą w jednej firmie albo napisał Ci rekomendację.' },
+    { p: 'Kapitał społeczny to to, kogo ktoś zna. Najprościej policzyć relacje. Ale relacje nie są takie same. Kontakt, który tylko kliknął „znam”, pomoże mniej niż kontakt ze wspólnej pracy albo osoba, która napisała Ci rekomendację.' },
     { p: `Dlatego każda relacja dostaje wagę według typu: znajomość ${W3.znajomosc}, wspólna firma ${W3.wspolna_firma}, rekomendacja ${W3.rekomendacja}. Kapitał społeczny osoby to suma wag jej relacji. Relacja łączy dwie osoby, więc liczy się obu.` },
     { figure: 'p5relacje' },
     { terms: [
@@ -26706,12 +26706,12 @@ const sections = [
     ] },
     { exercise: 'pf3', num: 'Lab 3', title: 'Kto ma najbliższe relacje?', toc: 'Lab 3. Kapitał społeczny' },
     { p: 'Liczba i siła relacji to nie wszystko. Socjolog Ronald Burt zauważył, że ważne jest też, czy Twoje kontakty znają się nawzajem. Jeśli tak, słyszą to samo co Ty. Jeśli nie, jesteś jedyną drogą między nimi i trafiają do Ciebie różne wiadomości. Lukę między ludźmi, których łączy tylko jedna osoba, Burt nazwał dziurą strukturalną.' },
-    { p: 'Dawniej uważano, że most przez dziurę musi być słaby. Bliskie relacje powstają tam, gdzie wszyscy się znają. W nowszych badaniach Burt i Sonja Opper pokazują trzecią możliwość. Relacja może być silna dzięki własnej historii, na przykład wspólnej pracy albo pomocy w trudnej chwili, a nie dzięki wspólnym znajomym. Taki silny most daje i zaufanie, i nowe wiadomości. W Chinach nazywa się go guanxi, a w Polsce mówimy o znajomościach albo plecach.' },
+    { p: 'Dawniej uważano, że most przez dziurę musi być słaby. Bliskie relacje powstają tam, gdzie wszyscy się znają. W nowszych badaniach Burt i Sonja Opper pokazują trzecią możliwość. Relacja może być silna dzięki własnej historii, na przykład wspólnej pracy albo pomocy w trudnej chwili, a nie dzięki wspólnym znajomym. Taki silny most daje i zaufanie, i nowe wiadomości. W Chinach nazywa się go guanxi, a w Polsce mówimy o znajomościach albo plecach. To słowa z dwiema twarzami. Jednym pomagają, a innym zamykają drogę.' },
     { figure: 'p5dziury' },
     { terms: [
       ['dziura strukturalna', 'brak relacji między dwoma kontaktami jednej osoby. Ta osoba jest jedyną drogą między nimi'],
       ['silny most', 'bliska relacja przez dziurę strukturalną. Jest silna dzięki historii, a nie wspólnym znajomym. Tu to wspólna firma albo rekomendacja do kogoś, kto nie zna innych kontaktów'],
-      ['ograniczenie', 'miara Burta od 0 do 1. Im niższe, tym więcej dziur łączy osoba. W networkx liczy ją funkcja nx.constraint'],
+      ['ograniczenie', 'miara Burta. Im niższe, tym więcej dziur łączy osoba. Jeden kontakt daje 1, a zamknięta grupa może dać więcej. Rysunek liczy je w sieci samych kontaktów osoby, w networkx nx.constraint(nx.ego_graph(graf, osoba)). O networkx więcej w 5.5'],
     ] },
   ]),
 
@@ -26723,7 +26723,7 @@ const sections = [
       ['graf', 'węzły i krawędzie między nimi. Tu węzeł to osoba, a krawędź to relacja'],
       ['krok', 'przejście przez jedną relację. Długość drogi to liczba kroków'],
       ['najkrótsza droga', 'droga z najmniejszą liczbą kroków. Znajduje ją przeszukiwanie wszerz (BFS)'],
-      ['most', 'osoba, przez którą przechodzi większość najkrótszych dróg między dwiema częściami sieci'],
+      ['most', 'osoba, przez którą przechodzi większość najkrótszych dróg między dwiema częściami sieci. W teorii sieci mostem nazywa się też samą relację między dwiema grupami, jak silny most w 5.4'],
     ] },
     { exercise: 'pf4', num: 'Lab 4', title: 'Przez kogo do Kwerendy?', toc: 'Lab 4. Droga do firmy' },
     { p: 'Most z Lab 4 leży na drodze Oli do Kwerendy. To samo pytanie można zadać o całą sieć. Przez kogo przechodzi najwięcej najkrótszych dróg między wszystkimi parami osób? Ta miara to pośrednictwo, a w networkx liczy ją `nx.betweenness_centrality(graf)`.' },
@@ -26744,7 +26744,7 @@ const sections = [
   ]),
 
   step('w5-7', '5.7', 'Karta sieci', [
-    { p: 'Karta zbiera po jednym zdaniu z każdego labu i odpowiedź na pytanie spotkania, czyli kto może pomóc Oli i czym. Pisz własnymi słowami i podawaj liczby z labów.' },
+    { p: 'Karta zbiera po jednym zdaniu z każdego labu i odpowiedź na pytanie spotkania, czyli kto może pomóc Oli i czym. Pisz własnymi słowami i podawaj liczby z labów. Na pytanie „czym” odpowiadają też rysunki z 5.3 i 5.4, czyli czego Oli brakuje i kto jest silnym mostem.' },
     { exercise: 'raport5', num: 'Projekt', title: 'Karta sieci Oli', toc: 'Projekt. Karta sieci' },
   ]),
 ];
@@ -26779,6 +26779,8 @@ const CHAPTER = {
     'Bliska relacja waży więcej niż luźna. Kapitał społeczny to suma wag relacji z obu kolumn, a nie liczba znajomych.',
     'Droga w sieci liczy się w krokach. Waga relacji mówi, jak blisko są dwie osoby, a nie jak daleko. Most to osoba na większości najkrótszych dróg.',
     'Dwa kapitały i dwie mediany dają cztery segmenty. Próg decyduje o wielkości segmentów, więc trzeba go opisać.',
+    'Ograniczenie Burta mierzy dziury wokół osoby, ale nie widzi siły relacji. Silny most to bliska relacja do kogoś, kto nie zna pozostałych kontaktów.',
+    'Pośrednictwo pyta o całą sieć, a nie o jedną drogę. Most z Lab 4 jest w nim pierwszy, choć pod względem liczby relacji dopiero ósmy.',
   ],
   refs: {},
 };
@@ -26842,7 +26844,7 @@ const LABS5 = {
       if (value.people === facts.withOla) return 'Policzona jest też Ola. Licz tylko jej sieć, czyli listę `data["siec"]`.';
       if (value.people !== expect.people) return 'Osób jeszcze nie tyle. Jedna osoba to jeden profil na liście `data["siec"]`.';
       if (value.jobs !== expect.jobs) return 'Osoby są dobrze, prace jeszcze nie. Jedna praca to jeden wiersz tabeli prac.';
-      return 'Osoby i prace są dobrze. Osoby bez pracy to ci, których `id` nie ma w tabeli prac.';
+      return 'Osoby i prace są dobrze. Osoby bez pracy to te, których `id` nie ma w tabeli prac.';
     },
     success(value) {
       const f = G.pf1.facts;
@@ -26900,7 +26902,7 @@ const LABS5 = {
       return `Tak. Pierwsze miejsce ma ${rare.imie} z wynikiem ${dec(G.pf2.expect.score)}. Ma tylko ${rare.skills.length} umiejętności, ale rzadkie. ${many.imie} ma ich ${many.skills.length} i zajmuje miejsce ${G.pf2.expect.top5.indexOf(many.id) + 1}. Waga mówi, czego w sieci brakuje, a nie czego jest dużo.`;
     },
     base: {
-      say: 'Przejdź kroki: jak liczba osób z umiejętnością zmienia się w wagę. Na końcu sam przesuwasz suwak. Potem wpisz trzy liczby.',
+      say: 'Przejdź kroki: jak liczba osób z umiejętnością zmienia się w wagę. Na końcu przesuwasz suwak samodzielnie. Potem wpisz trzy liczby.',
       scheme: weightScheme,
       fields: [
         { id: 'half', label: `Ile waży umiejętność, którą ma połowa sieci, ${G.pf2.facts.N / 2} osób? Użyj suwaka.`, expect: Math.round(Math.log(2) * 100) / 100, tol: 0.005 },
@@ -26952,7 +26954,7 @@ const LABS5 = {
       return `Tak. Pierwsze miejsce ma ${close.imie} z sumą ${G.pf3.expect.score}. Ma ${close.n} ${plural(close.n, 'relację', 'relacje', 'relacji')}, w tym ${close.types.rekomendacja} ${plural(close.types.rekomendacja, 'rekomendację', 'rekomendacje', 'rekomendacji')} i ${close.types.wspolna_firma} ze wspólnej firmy. ${many.imie} ma ${many.n} relacji, głównie luźnych znajomości, i zajmuje miejsce ${G.pf3.expect.top5.indexOf(many.id) + 1}.`;
     },
     base: {
-      say: 'Przejdź kroki: jak relacje dostają wagi. Policz sumy dwóch osób z tabelki pod każdą z nich. Na końcu sam zmieniasz wagi.',
+      say: 'Przejdź kroki: jak relacje dostają wagi. Policz sumy dwóch osób z tabelki pod każdą z nich. Na końcu zmieniasz wagi samodzielnie.',
       scheme: tiesScheme,
       fields: [
         { id: 'many', label: `Ile wynosi kapitał społeczny osoby ${G.pf3.facts.two[0].imie}?`, expect: G.pf3.facts.two[0].score, tol: 0 },
@@ -27004,7 +27006,7 @@ const LABS5 = {
       return `Tak. Ola jest ${e.steps} kroki od Kwerendy, a takich dróg jest ${e.paths}. Na ${f.bridgeOn} z nich stoi ${f.names[e.bridge]} (${e.bridge}). To osoba, która kiedyś pracowała w Kwerendzie i zna tam ludzi. Do niej warto napisać najpierw.`;
     },
     base: {
-      say: 'Przejdź kroki: sieć Oli w kręgach i drogi do Kwerendy. Na końcu sam usuwasz osoby z sieci. Potem wpisz trzy liczby.',
+      say: 'Przejdź kroki: sieć Oli w kręgach i drogi do Kwerendy. Na końcu usuwasz osoby z sieci samodzielnie. Potem wpisz trzy liczby.',
       scheme: pathScheme,
       fields: [
         { id: 'steps', label: 'Ile kroków dzieli Olę od najbliższego pracownika Kwerendy?', expect: G.pf4.expect.steps, tol: 0 },
@@ -27049,7 +27051,7 @@ const LABS5 = {
       return `Tak. Przewodników jest ${e.przewodnicy}, Łączników ${e.lacznicy}, Ekspertów ${e.eksperci}, Peryferii ${e.peryferia}. Most, ${f.bridgeName}, jest w segmencie ${e.bridge}: zna wielu ludzi, choć nie umie rzadkich rzeczy. Z progiem w średniej ${f.changed} ${plural(f.changed, 'osoba zmieniłaby', 'osoby zmieniłyby', 'osób zmieniłoby')} segment, więc próg to decyzja, którą trzeba opisać.`;
     },
     base: {
-      say: 'Na kroku 2 sam przesuwasz progi. Znajdź mediany: linie, które dzielą osoby na dwie połowy. Potem wpisz trzy liczby.',
+      say: 'Na kroku 2 przesuwasz progi samodzielnie. Znajdź mediany: linie, które dzielą osoby na dwie połowy. Potem wpisz trzy liczby.',
       scheme: segmentScheme,
       fields: [
         { id: 'guide', label: 'Ilu jest Przewodników, gdy progiem jest mediana?', expect: G.pf5.expect.przewodnicy, tol: 0 },

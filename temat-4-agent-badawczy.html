@@ -2670,6 +2670,24 @@ button.p5-gap-row:hover { border-color: var(--line-strong); }
 .p5-ego-spoke { pointer-events: none; }
 .p5-node-faint { opacity: .35; }
 
+/* ---- topic 5: positions and strategies (roleFigure, 5.6) */
+.p5-roles { width: 100%; height: auto; }
+.p5-cut { stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.p5-role-dot { stroke: var(--bg-panel); stroke-width: 1; cursor: pointer; }
+.p5-role-dot.p5-on { stroke: var(--ink); stroke-width: 2; }
+.p5-role-dot.p5-gate { stroke: var(--warn); stroke-width: 2.5; }
+.p5-r-strong { fill: var(--accent); background: var(--accent); }
+.p5-r-weak { fill: var(--warn); background: var(--warn); }
+.p5-r-closed { fill: var(--ink-soft); background: var(--ink-soft); }
+.p5-r-edge { fill: var(--line-strong); background: var(--line-strong); }
+.p5-role-name { font: 600 11px var(--sans); fill: var(--ink); pointer-events: none; }
+.p5-role-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.p5-role-controls label { display: inline-flex; gap: 8px; align-items: center; }
+.p5-role-controls span { display: inline-flex; gap: 6px; align-items: center; }
+.p5-role-counts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+.p5-role-counts span { display: inline-flex; align-items: center; gap: 6px; }
+.p5-role-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+
 </style>
 </head>
 <body>
@@ -16977,7 +16995,8 @@ function labExercise(labId, { labs = LABS, files = FILES, explain = explainError
   return ({ onDone } = {}) => {
     const saved = getItem(`lab:${lab.id}`) || {};
     const state = {
-      path: saved.path || 'kod',
+      // a lab may open on the no-code tab (topic 5, Lab 5: done without code in class)
+      path: saved.path || lab.startPath || 'kod',
       answers: { ...(saved.answers || {}) },
       hint: 0,
       busy: false,

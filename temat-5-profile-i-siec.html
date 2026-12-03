@@ -2668,6 +2668,7 @@ button.p5-gap-row:hover { border-color: var(--line-strong); }
 .p5-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .p5-legend .p5-key.p5-t-weak { background: var(--ink-faint); }
 .p5-ego-spoke { pointer-events: none; }
+.p5-node-faint { opacity: .35; }
 
 </style>
 </head>
@@ -24864,7 +24865,8 @@ function networkFigure({ num = 'Rysunek' } = {}) {
   const reached = new Set(F4.nodes.map((n) => n[0]));
   const lost = Object.keys(P).filter((id) => !reached.has(id));
   lost.forEach((id, i) => pos.set(id, [548 - (i % 4) * 12, 520 + Math.floor(i / 4) * 12]));
-  const state = { pick: null };
+  const state = { pick: null, view: 'all' };
+  const ties = GENERATED5.figures.olaTies;
   const host = el('div');
   const about = (id) => {
     const [imie, szkola, firma, skills, jobs] = P[id];
@@ -24873,23 +24875,30 @@ function networkFigure({ num = 'Rysunek' } = {}) {
     return `**${imie}** (${id}), ${szkola}, ${work}. ${skills} ${fewMany(skills, 'umiejętność', 'umiejętności', 'umiejętności')} w profilu. ${d ? `${d} ${fewMany(d, 'krok', 'kroki', 'kroków')} od Oli.` : 'Do Oli nie ma żadnej drogi.'}`;
   };
   const draw = () => {
+    const ola = state.view === 'ola';
+    const ring = (id) => F4.nodes.find((n) => n[0] === id)?.[1];
+    const shown = Object.keys(P).filter((id) => !ola || ring(id) === 1 || ring(id) === 2);
     const pic = svg('svg', { viewBox: '0 0 560 560', class: 'p5-rings', role: 'img', 'aria-label': `Sieć Oli: ${F4.rings.map((n, k) => `${n} ${fewMany(n, 'osoba', 'osoby', 'osób')} ${k + 1} ${fewMany(k + 1, 'krok', 'kroki', 'kroków')} od niej`).join(', ')}, ${lost.length} bez drogi.` },
       F4.rings.map((n, k) => svg('g', {},
         svg('circle', { cx: C, cy: C, r: RING * (k + 1), class: 'p5-ring' }),
-        svg('text', { x: C + 4, y: C - RING * (k + 1) - 4, class: 'p5-ring-label' }, `${k + 1} · ${n}`))),
+        svg('text', { x: C + 4, y: C - RING * (k + 1) - 4, class: 'p5-ring-label' }, `${k + 1} · ${ola && k > 1 ? '?' : n}`))),
       GENERATED5.figures.olaTies.map((id) => svg('line', { x1: C, y1: C, x2: pos.get(id)[0], y2: pos.get(id)[1], class: 'p5-tie' })),
-      Object.keys(P).map((id) => svg('circle', {
+      shown.map((id) => svg('circle', {
         cx: pos.get(id)[0], cy: pos.get(id)[1], r: state.pick === id ? 6 : 3.2,
-        class: ['p5-node', 'p5-node-pick', reached.has(id) ? '' : 'p5-node-none', state.pick === id ? 'p5-on' : ''].filter(Boolean).join(' '),
+        class: ['p5-node', 'p5-node-pick', reached.has(id) ? '' : 'p5-node-none', ola && ring(id) === 2 ? 'p5-node-faint' : '', state.pick === id ? 'p5-on' : ''].filter(Boolean).join(' '),
         tabindex: 0, role: 'button', 'data-id': id, 'aria-label': P[id][0],
       }, svg('title', {}, `${P[id][0]} (${id})`))),
       svg('circle', { cx: C, cy: C, r: 13, class: 'p5-node-ola' }),
       svg('text', { x: C, y: C + 4, class: 'p5-hub-text', 'text-anchor': 'middle' }, 'Ola'),
-      svg('text', { x: 548, y: 508, 'text-anchor': 'end', class: 'p5-ring-label' }, `bez drogi · ${lost.length}`));
+      ola ? null : svg('text', { x: 548, y: 508, 'text-anchor': 'end', class: 'p5-ring-label' }, `bez drogi · ${lost.length}`));
     const pick = (e) => { const id = e.target.dataset?.id; if (id) { state.pick = state.pick === id ? null : id; draw(); } };
     pic.addEventListener('click', pick);
     pic.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
-    mount(host, pic, el('p.p5-detail', state.pick ? { html: rich(about(state.pick)) } : 'Kliknij kropkę, żeby zobaczyć profil tej osoby.'));
+    const r2 = F4.rings[1];
+    mount(host,
+      toggles([['all', 'Sieć badacza'], ['ola', 'Co widzi Ola']], state.view, (v) => { state.view = v; state.pick = null; draw(); }),
+      el('p.p5-detail', ola ? `Z własnego konta Ola widzi ${ties.length} ${fewMany(ties.length, 'kontakt', 'kontakty', 'kontaktów')}. ${r2} ${fewMany(r2, 'osoba', 'osoby', 'osób')} z drugiego kręgu to dla niej tylko znaczek „2nd”, bez ich relacji. Dalszych kręgów i osób bez drogi nie widzi wcale.` : 'Tak sieć widzi badacz, który ma dane wszystkich osób.'),
+      pic, el('p.p5-detail', state.pick ? { html: rich(about(state.pick)) } : 'Kliknij kropkę, żeby zobaczyć profil tej osoby.'));
   };
   draw();
   return frame(num, 'Sieć Oli w kręgach', host,
@@ -26641,6 +26650,13 @@ const F2 = GENERATED5.labs.pf2.facts;
 const W3 = GENERATED5.labs.pf3.facts.weights;
 const half = (k, n) => (k > n / 2 ? 'więcej niż połowa osób w sieci' : 'mniej niż połowa osób w sieci');
 const dec = (x) => x.toFixed(2).replace('.', ',');
+const F4 = GENERATED5.labs.pf4.facts;
+const F5 = GENERATED5.labs.pf5.facts;
+const PROFILES = JSON.parse(GENERATED5.files['profile.json']).siec;
+const BRIDGE = PROFILES.find((x) => x.id === GENERATED5.labs.pf4.expect.bridge);
+const BRIDGE_LEFT = BRIDGE.prace.find((j) => j.firma === 'Kwerenda').do;
+const KW_SIZE = GENERATED5.files['firmy.csv'].split('\n').find((l) => l.startsWith('Kwerenda,')).split(',')[2].replace(/^(\d+)\+$/, 'ponad $1');
+const osob = (k) => (k === 1 ? 'osoba' : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? 'osoby' : 'osób');
 
 /** Project card of this topic: one answer per lab to the question of the meeting. */
 const NETWORK_FIELDS = [
@@ -26661,6 +26677,7 @@ const sections = [
     { figure: 'p5zrodlo' },
     { p: `Sieć Oli to ${E1.people} osób. O każdej wiemy to, co sama pokazuje w profilu. Wiemy też, kto kogo zna i jak blisko.` },
     { figure: 'p5siec' },
+    { p: `Rysunek pokazuje sieć oczami badacza. Z konta Oli widać tylko jej kontakty, więc relacje między pozostałymi osobami trzeba zebrać od nich samych, za ich zgodą. Granicę sieci wyznacza badacz. Dlatego jest w niej też ${F4.none} ${osob(F4.none)}, do których Ola nie ma żadnej drogi.` },
     { steps: [
       ['Profil', 'jedna osoba, wiele prac, więc dwie tabele'],
       ['Kapitał kognitywny', 'co ktoś umie, ważone tym, jak rzadko to umieją inni'],
@@ -26681,6 +26698,7 @@ const sections = [
     { p: 'Profil nie mieści się w jednym wierszu. Jedna osoba ma jedną szkołę, ale kilka prac, a każda praca ma firmę, stanowisko i lata. W pliku JSON prace są listą w środku profilu.' },
     { p: 'Do analizy robi się z tego dwie tabele. W tabeli osób jeden wiersz to jedna osoba. W tabeli prac jeden wiersz to jedna praca, a kolumna `id` mówi, czyja.' },
     { exercise: 'pf1', num: 'Lab 1', title: 'Ile osób, ile prac?', toc: 'Lab 1. Profil' },
+    { p: `${E1.jobless} ${osob(E1.jobless)} nie ma w profilu żadnej pracy. To nie znaczy, że nie pracują. Brak w profilu to nie brak w życiu.` },
   ]),
 
   step('w5-3', '5.3', 'Kapitał kognitywny', [
@@ -26692,6 +26710,7 @@ const sections = [
       ['kapitał kognitywny', 'suma wag umiejętności jednej osoby. W literaturze bliżej temu kapitał ludzki, bo słowem kognitywny opisuje się tam też wspólny język grupy'],
     ] },
     { exercise: 'pf2', num: 'Lab 2', title: 'Kto wie najwięcej rzadkich rzeczy?', toc: 'Lab 2. Kapitał kognitywny' },
+    { p: `Rzadkość liczymy tylko wśród ${F2.N} osób z sieci Oli. Umiejętność rzadka tutaj może być zwykła w firmie IT. Literówka też tworzy rzadką umiejętność. Wpis „ML” obok „machine learning” byłby nową umiejętnością z wysoką wagą.` },
     { p: 'Kapitał kognitywny można też czytać od strony celu. Co umieją ludzie, którzy już pracują w Kwerendzie, a czego nie umie Ola? Kto w jej sieci zna te rzeczy, ten może pomóc wiedzą, a nie tylko znajomością.' },
     { figure: 'p5braki' },
   ]),
@@ -26705,6 +26724,7 @@ const sections = [
       ['kapitał społeczny', 'suma wag relacji jednej osoby'],
     ] },
     { exercise: 'pf3', num: 'Lab 3', title: 'Kto ma najbliższe relacje?', toc: 'Lab 3. Kapitał społeczny' },
+    { p: `Wspólna firma nie znaczy, że dwie osoby się znają. W Kwerendzie pracuje ${KW_SIZE} osób, a te same lata w jednej firmie to szansa na znajomość, nie pewność. Wagi ${W3.znajomosc}, ${W3.wspolna_firma} i ${W3.rekomendacja} to też założenie. W eksperymencie na LinkedIn (Science, 2022) przy zmianie pracy najczęściej pomagały relacje umiarkowanie słabe, a nie najbliższe.` },
     { p: 'Liczba i siła relacji to nie wszystko. Socjolog Ronald Burt zauważył, że ważne jest też, czy Twoje kontakty znają się nawzajem. Jeśli tak, słyszą to samo co Ty. Jeśli nie, jesteś jedyną drogą między nimi i trafiają do Ciebie różne wiadomości. Lukę między ludźmi, których łączy tylko jedna osoba, Burt nazwał dziurą strukturalną.' },
     { p: 'Dawniej uważano, że most przez dziurę musi być słaby. Bliskie relacje powstają tam, gdzie wszyscy się znają. W nowszych badaniach Burt i Sonja Opper pokazują trzecią możliwość. Relacja może być silna dzięki własnej historii, na przykład wspólnej pracy albo pomocy w trudnej chwili, a nie dzięki wspólnym znajomym. Taki silny most daje i zaufanie, i nowe wiadomości. W Chinach nazywa się go guanxi, a w Polsce mówimy o znajomościach albo plecach. To słowa z dwiema twarzami. Jednym pomagają, a innym zamykają drogę.' },
     { figure: 'p5dziury' },
@@ -26728,6 +26748,7 @@ const sections = [
     { exercise: 'pf4', num: 'Lab 4', title: 'Przez kogo do Kwerendy?', toc: 'Lab 4. Droga do firmy' },
     { p: 'Most z Lab 4 leży na drodze Oli do Kwerendy. To samo pytanie można zadać o całą sieć. Przez kogo przechodzi najwięcej najkrótszych dróg między wszystkimi parami osób? Ta miara to pośrednictwo, a w networkx liczy ją `nx.betweenness_centrality(graf)`.' },
     { figure: 'p5posrednictwo' },
+    { p: `Droga w ${GENERATED5.labs.pf4.expect.steps} krokach jest krótka tylko na papierze. Każdy krok to osoba, która może odmówić. Most z Lab 4 ma w profilu Kwerendę do ${BRIDGE_LEFT} roku, więc zna firmę sprzed kilku lat.` },
     { terms: [
       ['pośrednictwo', 'średni udział najkrótszych dróg między parami osób, które przechodzą przez daną osobę (betweenness)'],
     ] },
@@ -26741,11 +26762,13 @@ const sections = [
       ['segment', 'grupa osób o podobnym profilu, tu według dwóch kapitałów'],
     ] },
     { exercise: 'pf5', num: 'Lab 5', title: 'Cztery segmenty sieci Oli', toc: 'Lab 5. Segmenty' },
+    { p: `Mediana z definicji dzieli sieć na dwie połowy, więc wielkość segmentów częściowo tworzy sama metoda. ${F5.onMedian} ${osob(F5.onMedian)} ma kapitał społeczny równy medianie i ich segment zależy od znaku, \`>\` albo \`>=\`.` },
   ]),
 
   step('w5-7', '5.7', 'Karta sieci', [
     { p: 'Karta zbiera po jednym zdaniu z każdego labu i odpowiedź na pytanie spotkania, czyli kto może pomóc Oli i czym. Pisz własnymi słowami i podawaj liczby z labów. Na pytanie „czym” odpowiadają też rysunki z 5.3 i 5.4, czyli czego Oli brakuje i kto jest silnym mostem.' },
     { exercise: 'raport5', num: 'Projekt', title: 'Karta sieci Oli', toc: 'Projekt. Karta sieci' },
+    { p: `Kapitały i segmenty ${E1.people} osób powstały bez ich wiedzy, z samych profili. Tak samo działają systemy rekrutacyjne. Zastanów się, co z tego wolno pokazać w raporcie.` },
   ]),
 ];
 
